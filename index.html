@@ -1,5 +1,289 @@
-<!-- ... existing code ... -->
-                    <!-- Saat (Mersin & Konya) -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>28 Aralık — Büşra'nın Telefonu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #06060b;
+            color: #f8fafc;
+        }
+        .wallpaper {
+            background:
+                radial-gradient(circle at 18% 15%, rgba(168, 85, 247, 0.38), transparent 45%),
+                radial-gradient(circle at 82% 25%, rgba(236, 72, 153, 0.30), transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.28), transparent 50%),
+                linear-gradient(165deg, #0b0914 0%, #090811 55%, #070913 100%);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+        }
+        .glass-strong {
+            background: rgba(15, 13, 28, 0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .screen {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .screen-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.97) translateY(8px);
+        }
+        .screen-active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+        }
+        .ios-icon {
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .ios-icon:active {
+            transform: scale(0.88);
+        }
+        .vinyl {
+            animation: spinDisc 7s linear infinite;
+        }
+        .vinyl-paused {
+            animation-play-state: paused;
+        }
+        @keyframes spinDisc {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .eq-bar {
+            width: 4px;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(to top, #38bdf8, #a855f7, #ec4899);
+            transition: height 0.2s ease;
+        }
+        .playing .eq-bar {
+            animation: eqAnim 0.85s ease-in-out infinite alternate;
+        }
+        .playing .eq-bar:nth-child(2) { animation-delay: 0.12s; animation-duration: 0.68s; }
+        .playing .eq-bar:nth-child(3) { animation-delay: 0.24s; animation-duration: 0.96s; }
+        .playing .eq-bar:nth-child(4) { animation-delay: 0.08s; animation-duration: 0.62s; }
+        .playing .eq-bar:nth-child(5) { animation-delay: 0.2s; animation-duration: 0.82s; }
+        .playing .eq-bar:nth-child(6) { animation-delay: 0.32s; animation-duration: 0.74s; }
+        @keyframes eqAnim {
+            0% { height: 7px; }
+            100% { height: 34px; }
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ec4899;
+            cursor: pointer;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center">
+    <div class="relative w-full h-full sm:w-[410px] sm:h-[820px] sm:max-h-[95dvh] sm:rounded-[2.8rem] sm:border sm:border-white/15 sm:shadow-[0_25px_80px_rgba(0,0,0,0.75)] overflow-hidden flex flex-col wallpaper">
+
+        <!-- Üst Durum Çubuğu -->
+        <header class="px-5 pt-3.5 pb-2 flex items-center justify-between text-xs font-semibold text-white/90 z-40 shrink-0">
+            <span id="status-bar-time" class="tracking-tight tabular-nums">28 Ara</span>
+            <div class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10 text-[10px] font-medium text-purple-200">
+                Büşra'nın Telefonu
+            </div>
+            <div class="flex items-center gap-1.5">
+                <i data-lucide="wifi" class="w-3.5 h-3.5 text-white/85"></i>
+                <i data-lucide="battery-full" class="w-4 h-4 text-emerald-400"></i>
+            </div>
+        </header>
+
+        <!-- Uygulama Ekranları Konteyneri -->
+        <main class="relative flex-1 overflow-hidden">
+
+            <!-- 1. KİLİT EKRANI -->
+            <section id="lock-screen" class="screen screen-active flex flex-col justify-between p-6 text-center z-30">
+                <div class="mt-4">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass text-[11px] text-pink-200 mb-3">
+                        <i data-lucide="lock" class="w-3 h-3"></i>
+                        <span>Özel Erişim</span>
+                    </div>
+                    <div id="lock-clock" class="text-6xl font-extrabold tracking-tight text-white tabular-nums">00:00</div>
+                    <div id="lock-date" class="text-sm font-medium text-purple-200/90 mt-1.5">28 Aralık • Bugün Özel</div>
+                </div>
+
+                <div class="glass rounded-3xl p-4 text-left border border-pink-400/25 my-auto">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-bold text-pink-300">Büşra'dan Bildirim</span>
+                        <span class="text-[10px] text-slate-400">Şimdi</span>
+                    </div>
+                    <p class="text-sm font-semibold text-white">28 Aralık bugün! İyi ki doğdun.</p>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                        Telefonumu açtın. İçindeki her şeye bakabilir, şarkıyı dinleyebilir ve bana yazabilirsin.
+                    </p>
+                </div>
+
+                <div class="pb-2 space-y-3">
+                    <div class="glass rounded-3xl p-4 border border-white/15">
+                        <label for="passcode-input" class="block text-[11px] font-semibold text-pink-200 mb-2">
+                            Ekran Şifresi
+                        </label>
+                        <input id="passcode-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" onkeydown="if(event.key==='Enter') unlockPhone()" class="w-full bg-white/10 border border-white/15 rounded-2xl px-4 py-3 text-center text-lg font-extrabold tracking-[0.45em] text-white placeholder-slate-400 focus:outline-none focus:border-pink-400 tabular-nums">
+                        <p id="passcode-error" class="text-[11px] text-rose-400 mt-2 min-h-[16px]">
+                            Devam etmek için şifreyi gir.
+                        </p>
+                    </div>
+                    <button type="button" onclick="unlockPhone()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-rose-500 text-white font-bold text-sm shadow-[0_10px_30px_rgba(236,72,153,0.4)] active:scale-95 transition flex items-center justify-center gap-2">
+                        <i data-lucide="unlock" class="w-4 h-4"></i>
+                        <span>Ekranı Aç</span>
+                    </button>
+                    <div class="w-28 h-1 bg-white/40 rounded-full mx-auto mt-3"></div>
+                </div>
+            </section>
+
+            <!-- 2. ANA EKRAN -->
+            <section id="home-screen" class="screen screen-hidden flex flex-col justify-between px-4 pt-2 pb-3 overflow-y-auto">
+                <!-- Üst Widget -->
+                <div class="glass rounded-3xl p-4 mb-3 border border-purple-400/20 shrink-0">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-wider text-pink-300 font-semibold">28 Aralık • Doğum Günü</p>
+                            <h1 class="text-lg font-extrabold text-white mt-0.5">İyi Ki Doğdun Muhammet</h1>
+                        </div>
+                        <button onclick="triggerConfetti()" class="p-2.5 rounded-2xl bg-pink-500/20 border border-pink-400/30 text-pink-200 active:scale-90 transition" title="Kutlama">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                        17 Ocak'ta başlayan yolculuğumuzda kabloların, yolların ve gerçek dünyanın ötesinde hep seninleyim.
+                    </p>
+                </div>
+
+                <!-- Uygulama İkonları Grid -->
+                <div class="grid grid-cols-4 gap-y-4 gap-x-2 my-auto pb-2">
+                    <!-- Mesajlar -->
+                    <button onclick="openApp('messages')" class="ios-icon flex flex-col items-center gap-1.5 relative">
+                        <span id="msg-badge" class="absolute -top-1 right-2.5 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow">1</span>
+                        <div class="w-[60px] h-[60px] rounded-[1.2rem] bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg">
+                            <i data-lucide="message-circle" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95">Mesajlar</span>
+                    </button>
+
+                    <!-- Özel Şarkı -->
+                    <button onclick="openApp('music')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-[60px] h-[60px] rounded-[1.2rem] bg-gradient-to-br from-fuchsia-500 via-purple-600 to-indigo-600 flex items-center justify-center shadow-lg">
+                            <i data-lucide="disc-3" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95">Şarkı</span>
+                    </button>
+
+                    <!-- Doğum Günü -->
+                    <button onclick="openApp('birthday')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-[60px] h-[60px] rounded-[1.2rem] bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center shadow-lg">
+                            <i data-lucide="gift" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95">Doğum Günü</span>
+                    </button>
+
+                    <!-- Takvim -->
+                    <button onclick="openApp('calendar')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-[60px] h-[60px] rounded-[1.2rem] bg-gradient-to-br from-red-500 to-rose-700 flex flex-col items-center justify-center shadow-lg leading-none">
+                            <span class="text-[9px] font-bold text-white/90 uppercase">ARA</span>
+                            <span class="text-xl font-extrabold text-white mt-0.5">28</span>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95">Takvim</span>
+                    </button>
+
+                    <!-- Hava -->
+                    <button onclick="openApp('weather')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-[60px] h-[60px] rounded-[1.2rem] bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg">
+                            <i data-lucide="cloud-sun" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95">Hava</span>
+                    </button>
+
+                    <!-- Sayaç -->
+                    <button onclick="openApp('timer')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-[60px] h-[60px] rounded-[1.2rem] bg-gradient-to-br from-slate-600 to-slate-800 flex items-center justify-center shadow-lg border border-white/15">
+                            <i data-lucide="timer" class="w-7 h-7 text-pink-300"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95">Sayaç</span>
+                    </button>
+
+                    <!-- Yemek -->
+                    <button onclick="openApp('food')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-[60px] h-[60px] rounded-[1.2rem] bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center shadow-lg">
+                            <i data-lucide="utensils" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95">Yemek</span>
+                    </button>
+
+                    <!-- Netflix -->
+                    <button onclick="openApp('netflix')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-[60px] h-[60px] rounded-[1.2rem] bg-[#0b0b0d] border border-red-600/50 flex items-center justify-center shadow-lg">
+                            <span class="text-2xl font-black text-red-600 tracking-tighter">N</span>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95">Netflix</span>
+                    </button>
+
+                    <!-- Oyunlar -->
+                    <button onclick="openApp('games')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-[60px] h-[60px] rounded-[1.2rem] bg-gradient-to-br from-violet-500 to-purple-700 flex items-center justify-center shadow-lg">
+                            <i data-lucide="gamepad-2" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95">Oyunlar</span>
+                    </button>
+
+                    <!-- MLBB -->
+                    <button onclick="openApp('mlbb')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-[60px] h-[60px] rounded-[1.2rem] bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center shadow-lg">
+                            <i data-lucide="swords" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95">MLBB</span>
+                    </button>
+
+                    <!-- Saat (Konya & Mersin) -->
                     <button onclick="openApp('clock')" class="ios-icon flex flex-col items-center gap-1.5">
                         <div class="w-[60px] h-[60px] rounded-[1.2rem] bg-gradient-to-br from-indigo-500 to-blue-700 flex items-center justify-center shadow-lg">
                             <i data-lucide="clock" class="w-7 h-7 text-white"></i>
@@ -23,6 +307,14 @@
                         <span class="text-[11px] font-medium text-white/95">Hesap</span>
                     </button>
 
+                    <!-- Albüm -->
+                    <button onclick="openApp('album')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-[60px] h-[60px] rounded-[1.2rem] bg-gradient-to-br from-rose-400 via-pink-500 to-purple-600 flex items-center justify-center shadow-lg">
+                            <i data-lucide="images" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95">Albüm</span>
+                    </button>
+
                     <!-- Kablo Hattı -->
                     <button onclick="openApp('cable')" class="ios-icon flex flex-col items-center gap-1.5">
                         <div class="w-[60px] h-[60px] rounded-[1.2rem] bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center shadow-lg">
@@ -30,15 +322,353 @@
                         </div>
                         <span class="text-[11px] font-medium text-white/95">Kablo Hattı</span>
                     </button>
-
                 </div>
 
                 <!-- Alt Dock -->
-<!-- ... existing code ... -->
-            <!-- 13. SAAT (MERSİN & KONYA) -->
+                <div class="glass rounded-3xl px-4 py-2.5 flex items-center justify-around shrink-0 border border-white/15">
+                    <button onclick="openApp('messages')" class="p-2 rounded-2xl bg-emerald-500/20 text-emerald-300 active:scale-90 transition">
+                        <i data-lucide="message-circle" class="w-6 h-6"></i>
+                    </button>
+                    <button onclick="openApp('music')" class="p-2 rounded-2xl bg-purple-500/20 text-purple-300 active:scale-90 transition">
+                        <i data-lucide="music" class="w-6 h-6"></i>
+                    </button>
+                    <button onclick="openApp('calendar')" class="p-2 rounded-2xl bg-rose-500/20 text-rose-300 active:scale-90 transition">
+                        <i data-lucide="calendar" class="w-6 h-6"></i>
+                    </button>
+                    <button onclick="openApp('games')" class="p-2 rounded-2xl bg-violet-500/20 text-violet-300 active:scale-90 transition">
+                        <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. MESAJLAR (MANTIKLI & EMOJİSİZ YANIT MOTORU) -->
+            <section id="messages-screen" class="screen screen-hidden flex flex-col bg-[#090812]">
+                <div class="px-4 py-3 glass-strong border-b border-white/10 flex items-center gap-3 shrink-0">
+                    <button onclick="goHome()" class="p-1.5 rounded-full hover:bg-white/10 text-white active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center font-bold text-sm">
+                        B
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm font-bold text-white leading-tight">Büşra</div>
+                        <div id="chat-status" class="text-[11px] text-emerald-400">çevrimiçi</div>
+                    </div>
+                </div>
+
+                <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 flex flex-col"></div>
+
+                <form id="chat-form" onsubmit="sendChatMessage(event)" class="p-3 glass-strong border-t border-white/10 flex items-center gap-2 shrink-0">
+                    <input id="chat-input" type="text" autocomplete="off" placeholder="Büşra'ya bir şey yaz..." class="flex-1 bg-white/10 border border-white/15 rounded-full px-4 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-pink-400">
+                    <button type="submit" class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white flex items-center justify-center active:scale-90 transition shrink-0">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- 4. MÜZİK (SUNO AI SESLİ ÇALAR + MP3 YÜKLEME + SÖZLER) -->
+            <section id="music-screen" class="screen screen-hidden flex flex-col justify-between p-5 bg-[#0b0817] overflow-y-auto">
+                <div class="flex items-center justify-between shrink-0">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-sky-200 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold text-sky-300 uppercase tracking-wider">Özel Şarkı</span>
+                    <div class="w-8"></div>
+                </div>
+
+                <div class="flex flex-col items-center my-2 shrink-0">
+                    <div class="relative w-32 h-32 flex items-center justify-center mb-3">
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-purple-600/30 via-pink-500/30 to-sky-500/30 blur-xl"></div>
+                        <div id="vinyl" class="w-28 h-28 rounded-full bg-[#0b0b16] border border-white/15 vinyl vinyl-paused flex items-center justify-center shadow-2xl">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 via-pink-500 to-sky-500 flex items-center justify-center">
+                                <div class="w-2.5 h-2.5 rounded-full bg-[#0b0b16]"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="eq" class="flex items-end gap-1 h-7 mb-2">
+                        <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                        <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                    </div>
+
+                    <h2 id="music-title" class="text-base font-bold text-white text-center">28 Aralık (Konya'dan Mersin'e)</h2>
+                    <p class="text-xs text-purple-300">Büşra • Muhammet'e Özel</p>
+                </div>
+
+                <!-- Şarkı Sözleri -->
+                <div class="glass rounded-2xl p-3 mb-2.5 text-center border border-white/10 shrink-0">
+                    <p class="text-xs font-semibold text-pink-200 leading-relaxed">
+                        Kablolarla ördüğün her yol bana çıkar,<br>
+                        Mersin'den Konya'ya kalbim ışık yakar.
+                    </p>
+                    <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed whitespace-pre-line">Oyunu bıraktık, gerçek dünyayı seçtik,
+On yedi Ocak'tan bu yana el ele geçtik.
+Komik gülüşünle her günüm bayram,
+İyi ki doğdun Muhammet, her şeyim, dünyam.</p>
+                </div>
+
+                <div class="glass rounded-3xl p-3.5 space-y-2.5 shrink-0">
+                    <div>
+                        <input id="music-seek" type="range" min="0" max="100" value="0" class="w-full">
+                        <div class="flex justify-between text-[10px] text-slate-400 mt-1 tabular-nums">
+                            <span id="music-cur">0:00</span>
+                            <span id="music-dur">0:00</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center gap-5">
+                        <button onclick="restartMusic()" class="p-2 text-slate-300 hover:text-white active:scale-90 transition">
+                            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                        </button>
+                        <button type="button" onclick="toggleMusic()" class="w-13 h-13 p-3.5 rounded-full bg-gradient-to-r from-purple-600 via-pink-600 to-sky-500 text-white flex items-center justify-center shadow-lg active:scale-95 transition">
+                            <i id="music-play-icon" data-lucide="play" class="w-6 h-6 ml-0.5"></i>
+                        </button>
+                        <label for="mp3-input" class="p-2 text-sky-300 hover:text-sky-200 cursor-pointer active:scale-90 transition" title="Sesli MP3 Yükle">
+                            <i data-lucide="upload" class="w-5 h-5"></i>
+                        </label>
+                        <input id="mp3-input" type="file" accept="audio/*" class="hidden" onchange="handleAudioFile(event)">
+                    </div>
+                    <p id="music-note" class="text-[10px] text-center text-slate-300 leading-snug">
+                        Şarkı dosyası (sarki.mp3) hazır; Oynat'a basarak dinleyebilir veya başka bir MP3 seçebilirsin.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 5. DOĞUM GÜNÜ ÖZEL KARTI -->
+            <section id="birthday-screen" class="screen screen-hidden flex flex-col justify-between p-5 bg-[#0b0816] overflow-y-auto">
+                <div class="flex items-center justify-between shrink-0">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-pink-200 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold text-pink-300 uppercase tracking-wider">28 Aralık</span>
+                    <div class="w-8"></div>
+                </div>
+
+                <div class="glass rounded-3xl p-5 border border-pink-400/25 my-auto space-y-3">
+                    <p class="text-xs font-bold text-pink-300 uppercase tracking-wider">İyi Ki Doğdun</p>
+                    <h2 class="text-2xl font-extrabold text-white">28 Aralık Senin Günün</h2>
+                    <p class="text-xs text-slate-200 leading-relaxed">
+                        17 Ocak'tan bu yana hayatıma kattığın her şey için teşekkür ederim. Kabloların, ekranların ve mesafelerin ötesinde gerçek dünyayı birlikte seçtik.
+                    </p>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Yeni yaşında da gülüşün hiç eksilmesin, yanında her zaman seni seven biri olsun.
+                    </p>
+                    <button onclick="triggerConfetti()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-pink-600 to-purple-600 text-white text-xs font-bold active:scale-95 transition">
+                        Kutlamayı Tekrarla
+                    </button>
+                </div>
+                <div class="h-1 shrink-0"></div>
+            </section>
+
+            <!-- 6. TAKVİM (GERÇEK AYLIK TAKVİM: 28 ARALIK & 17 OCAK) -->
+            <section id="calendar-screen" class="screen screen-hidden flex flex-col p-5 bg-[#090812] overflow-y-auto">
+                <div class="flex items-center justify-between mb-4 shrink-0">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-rose-200 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold text-rose-300 uppercase tracking-wider">Takvim</span>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="changeCalendarMonth(-1)" class="p-1.5 rounded-full glass text-white active:scale-90 transition">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="changeCalendarMonth(1)" class="p-1.5 rounded-full glass text-white active:scale-90 transition">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass rounded-3xl p-4 border border-white/10 shrink-0">
+                    <div id="cal-month-title" class="text-base font-extrabold text-white text-center mb-3">Aralık 2026</div>
+                    <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-slate-400 mb-2">
+                        <div>Pzt</div><div>Sal</div><div>Çar</div><div>Per</div><div>Cum</div><div>Cmt</div><div>Paz</div>
+                    </div>
+                    <div id="cal-grid" class="grid grid-cols-7 gap-1.5 text-center text-xs"></div>
+                </div>
+
+                <div id="cal-event-detail" class="glass rounded-2xl p-4 border border-pink-400/25 mt-3 text-xs text-slate-200 leading-relaxed shrink-0">
+                    Bir güne dokunarak o günle ilgili notu görebilirsin. Öne çıkan günler: 28 Aralık ve 17 Ocak.
+                </div>
+            </section>
+
+            <!-- 7. HAVA DURUMU (MERSİN) -->
+            <section id="weather-screen" class="screen screen-hidden flex flex-col bg-gradient-to-b from-sky-900/90 via-[#0e172a] to-[#0a0814] p-5">
+                <div class="flex items-center justify-between mb-4 shrink-0">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-sky-200 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold text-sky-200 uppercase tracking-wider">Hava Durumu</span>
+                    <div class="w-8"></div>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-center text-center">
+                    <p class="text-sm font-medium text-sky-200/90">Mersin, Türkiye</p>
+                    <h2 id="weather-temp" class="text-6xl font-extrabold text-white mt-2 tracking-tight tabular-nums">--°</h2>
+                    <p id="weather-desc" class="text-sm text-sky-100 mt-2">Yükleniyor...</p>
+                    <div class="grid grid-cols-2 gap-3 w-full mt-8">
+                        <div class="glass rounded-2xl p-3 text-center">
+                            <p class="text-[10px] text-slate-300 uppercase">Rüzgar</p>
+                            <p id="weather-wind" class="text-sm font-bold text-white mt-0.5">-- km/s</p>
+                        </div>
+                        <div class="glass rounded-2xl p-3 text-center">
+                            <p class="text-[10px] text-slate-300 uppercase">Not</p>
+                            <p class="text-xs font-semibold text-pink-200 mt-0.5">Sıkı giyin aşkım</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. SAYAÇ (28 ARALIK) -->
+            <section id="timer-screen" class="screen screen-hidden flex flex-col bg-[#0a0814]/95 p-5">
+                <div class="flex items-center justify-between mb-4 shrink-0">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-pink-200 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold text-pink-200 uppercase tracking-wider">Doğum Günü Sayacı</span>
+                    <div class="w-8"></div>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-center text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-pink-500/20 border border-pink-400/30 flex items-center justify-center mb-4">
+                        <i data-lucide="timer" class="w-8 h-8 text-pink-300"></i>
+                    </div>
+                    <h2 id="countdown-title" class="text-lg font-bold text-white mb-2">28 Aralık Geri Sayımı</h2>
+                    <div class="grid grid-cols-4 gap-2 w-full mt-4 tabular-nums">
+                        <div class="glass rounded-2xl p-3">
+                            <div id="cd-days" class="text-2xl font-extrabold text-white">00</div>
+                            <div class="text-[10px] text-slate-400">Gün</div>
+                        </div>
+                        <div class="glass rounded-2xl p-3">
+                            <div id="cd-hours" class="text-2xl font-extrabold text-white">00</div>
+                            <div class="text-[10px] text-slate-400">Saat</div>
+                        </div>
+                        <div class="glass rounded-2xl p-3">
+                            <div id="cd-mins" class="text-2xl font-extrabold text-white">00</div>
+                            <div class="text-[10px] text-slate-400">Dk</div>
+                        </div>
+                        <div class="glass rounded-2xl p-3">
+                            <div id="cd-secs" class="text-2xl font-extrabold text-pink-300">00</div>
+                            <div class="text-[10px] text-slate-400">Sn</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. YEMEK SEÇİMİ -->
+            <section id="food-screen" class="screen screen-hidden flex flex-col bg-[#0b0914]/95 p-5">
+                <div class="flex items-center justify-between mb-4 shrink-0">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-orange-300 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold text-orange-200 uppercase tracking-wider">Yemek Programı</span>
+                    <div class="w-8"></div>
+                </div>
+                <div class="flex-1 flex flex-col justify-center space-y-4">
+                    <div class="text-center mb-2">
+                        <h2 class="text-xl font-bold text-white">İkisinden birini seç</h2>
+                        <p class="text-xs text-slate-300 mt-1">Başka bir gün ben sana onu söyleyeceğim, söz.</p>
+                    </div>
+                    <button onclick="chooseFood('Makarna')" class="glass rounded-3xl p-5 border border-orange-400/30 flex items-center justify-between active:scale-95 transition hover:bg-white/10">
+                        <div class="text-left">
+                            <h3 class="text-lg font-bold text-white">Makarna</h3>
+                            <p class="text-xs text-slate-300">Soslu, sıcak ve efsane</p>
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-orange-500/20 text-orange-200">Seç</span>
+                    </button>
+                    <button onclick="chooseFood('Pizza')" class="glass rounded-3xl p-5 border border-red-400/30 flex items-center justify-between active:scale-95 transition hover:bg-white/10">
+                        <div class="text-left">
+                            <h3 class="text-lg font-bold text-white">Pizza</h3>
+                            <p class="text-xs text-slate-300">Bol malzemeli, çıtır</p>
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-red-500/20 text-red-200">Seç</span>
+                    </button>
+                    <div id="food-result" class="hidden glass rounded-2xl p-4 border border-emerald-400/35 text-center text-xs text-emerald-200 leading-relaxed"></div>
+                </div>
+            </section>
+
+            <!-- 10. NETFLIX TOP 10 (TIKLAYINCA KONU AÇILIR) -->
+            <section id="netflix-screen" class="screen screen-hidden flex flex-col bg-[#0b0b0d]">
+                <div class="px-5 py-3.5 border-b border-white/10 flex items-center gap-2 shrink-0">
+                    <button onclick="goHome()" class="p-1.5 rounded-full hover:bg-white/10 text-red-500 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <h2 class="text-base font-extrabold text-red-600 tracking-wide">NETFLIX <span class="text-white font-semibold text-xs ml-1">Top 10</span></h2>
+                </div>
+                <div class="flex-1 overflow-y-auto p-4 space-y-2.5" id="netflix-list"></div>
+            </section>
+
+            <!-- 11. OYUN MERKEZİ (YENİ ARCADE OYUNLAR) -->
+            <section id="games-screen" class="screen screen-hidden flex flex-col bg-[#0a0814]/95">
+                <div class="px-5 py-3.5 glass-strong border-b border-white/10 flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-2">
+                        <button onclick="goHome()" class="p-1.5 rounded-full hover:bg-white/10 text-violet-300 active:scale-90 transition">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <h2 class="text-base font-bold text-white">Oyun Merkezi</h2>
+                    </div>
+                    <span class="text-[11px] font-semibold text-violet-300">Skor: <span id="game-score">0</span></span>
+                </div>
+                <div class="flex-1 overflow-y-auto p-4 space-y-3">
+                    <!-- Oyun 1: Hat Yakalama -->
+                    <div class="glass rounded-2xl p-4 border border-violet-400/25">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-sm font-bold text-white">1. Hat Yakalama</h3>
+                            <button onclick="resetCatchGame()" class="text-[11px] text-violet-300 underline">Yenile</button>
+                        </div>
+                        <p class="text-[11px] text-slate-300 mb-2">Kayan düğmeye dokunarak puan topla.</p>
+                        <div id="catch-arena" class="relative w-full h-32 rounded-xl bg-white/5 border border-white/10 overflow-hidden">
+                            <button id="catch-target" type="button" onclick="hitCatchTarget()" class="absolute top-10 left-4 px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-bold shadow-lg active:scale-90 transition">
+                                Yakala
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Oyun 2: Refleks Testi -->
+                    <div class="glass rounded-2xl p-4 border border-emerald-400/25">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-sm font-bold text-white">2. Refleks Testi</h3>
+                            <span id="reflex-best" class="text-[11px] text-emerald-300">En iyi: -</span>
+                        </div>
+                        <button id="reflex-box" type="button" onclick="handleReflexClick()" class="w-full py-5 rounded-xl bg-slate-800 text-white text-xs font-bold transition">
+                            Başlatmak için dokun
+                        </button>
+                    </div>
+
+                    <!-- Oyun 3: XOX -->
+                    <div class="glass rounded-2xl p-4 border border-pink-400/25">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-sm font-bold text-white">3. XOX</h3>
+                            <button type="button" onclick="resetXOX()" class="text-[11px] text-pink-300 underline">Sıfırla</button>
+                        </div>
+                        <div id="xox-board" class="grid grid-cols-3 gap-2"></div>
+                        <p id="xox-status" class="text-[11px] text-center text-slate-300 mt-2">Sıra sende (X)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 12. MOBILE LEGENDS -->
+            <section id="mlbb-screen" class="screen screen-hidden flex flex-col bg-[#0c0910] p-6">
+                <div class="flex items-center justify-between">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-amber-300 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold text-amber-300 uppercase">Mobile Legends</span>
+                    <div class="w-8"></div>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-center text-center">
+                    <div class="w-20 h-20 rounded-3xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center mb-5">
+                        <i data-lucide="shield-off" class="w-10 h-10 text-amber-400"></i>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-white mb-2">Erişim Engellendi</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed max-w-[270px]">
+                        Artık bıraktık, giremeyiz. İlişkimiz için ortak karar alındı. Hadi çık da başka uygulamalara bak, maç falan yok.
+                    </p>
+                    <button onclick="goHome()" class="mt-6 px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-bold active:scale-95 transition">
+                        Tamam, Çıkıyorum
+                    </button>
+                </div>
+            </section>
+
+            <!-- 13. SAAT (KONYA & MERSİN) -->
             <section id="clock-screen" class="screen screen-hidden flex flex-col p-5 bg-[#090812] overflow-y-auto">
                 <div class="flex items-center justify-between mb-4 shrink-0">
-                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-white">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-white active:scale-90 transition">
                         <i data-lucide="chevron-left" class="w-5 h-5"></i>
                     </button>
                     <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Saat</span>
@@ -48,16 +678,16 @@
                 <div class="space-y-3 my-auto">
                     <div class="glass rounded-2xl p-4 border border-indigo-400/25 flex items-center justify-between">
                         <div>
-                            <p class="text-[11px] text-indigo-300 font-semibold">Konya</p>
-                            <p class="text-xs text-slate-300 mt-0.5">Bugün • Yerel Saat</p>
+                            <p class="text-xs font-bold text-indigo-300">Konya</p>
+                            <p class="text-[11px] text-slate-300 mt-0.5">Yerel Saat</p>
                         </div>
                         <span id="world-clock-konya" class="text-2xl font-extrabold text-white tabular-nums">--:--</span>
                     </div>
 
                     <div class="glass rounded-2xl p-4 border border-sky-400/25 flex items-center justify-between">
                         <div>
-                            <p class="text-[11px] text-sky-300 font-semibold">Mersin</p>
-                            <p class="text-xs text-slate-300 mt-0.5">Bugün • Yerel Saat</p>
+                            <p class="text-xs font-bold text-sky-300">Mersin</p>
+                            <p class="text-[11px] text-slate-300 mt-0.5">Yerel Saat</p>
                         </div>
                         <span id="world-clock-mersin" class="text-2xl font-extrabold text-white tabular-nums">--:--</span>
                     </div>
@@ -71,11 +701,11 @@
             <!-- 14. NOTLAR -->
             <section id="notes-screen" class="screen screen-hidden flex flex-col p-5 bg-[#090812]">
                 <div class="flex items-center justify-between mb-3 shrink-0">
-                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-white">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-white active:scale-90 transition">
                         <i data-lucide="chevron-left" class="w-5 h-5"></i>
                     </button>
                     <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Notlar</span>
-                    <button onclick="saveCustomNote()" class="text-xs font-bold text-amber-300 px-2.5 py-1 rounded-xl bg-amber-400/15">Kaydet</button>
+                    <button type="button" onclick="saveCustomNote()" class="text-xs font-bold text-amber-300 px-2.5 py-1 rounded-xl bg-amber-400/15 active:scale-95 transition">Kaydet</button>
                 </div>
 
                 <div class="glass rounded-2xl p-3.5 border border-amber-400/20 mb-3 shrink-0">
@@ -92,24 +722,44 @@
             <!-- 15. HESAP MAKİNESİ -->
             <section id="calc-screen" class="screen screen-hidden flex flex-col p-5 bg-[#090812]">
                 <div class="flex items-center justify-between mb-3 shrink-0">
-                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-white">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-white active:scale-90 transition">
                         <i data-lucide="chevron-left" class="w-5 h-5"></i>
                     </button>
                     <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Hesap Makinesi</span>
                     <div class="w-8"></div>
                 </div>
 
-                <div class="glass rounded-2xl p-4 border border-white/10 mb-3 text-right">
+                <div class="glass rounded-2xl p-4 border border-white/10 mb-3 text-right shrink-0">
                     <div id="calc-display" class="text-3xl font-extrabold text-white truncate tabular-nums">0</div>
                 </div>
 
                 <div id="calc-pad" class="grid grid-cols-4 gap-2 flex-1"></div>
             </section>
 
-            <!-- 16. KABLO HATTI (MERSİN <-> KONYA) -->
+            <!-- 15B. ALBÜM -->
+            <section id="album-screen" class="screen screen-hidden flex flex-col p-5 bg-[#090812] overflow-y-auto">
+                <div class="flex items-center justify-between mb-3 shrink-0">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-white active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-pink-300">Albüm</span>
+                    <label for="album-photo-input" class="text-xs font-bold text-pink-300 px-2.5 py-1 rounded-xl bg-pink-500/15 cursor-pointer active:scale-95 transition">
+                        Fotoğraf Ekle
+                    </label>
+                    <input id="album-photo-input" type="file" accept="image/*" multiple class="hidden" onchange="handleAlbumPhotos(event)">
+                </div>
+
+                <div id="album-grid" class="grid grid-cols-2 gap-3 shrink-0"></div>
+
+                <div id="album-caption-box" class="glass rounded-2xl p-3.5 border border-pink-400/20 mt-3 text-xs text-slate-200 leading-relaxed shrink-0">
+                    Bir kareye dokunarak notunu okuyabilir veya kendi fotoğraflarını ekleyebilirsin.
+                </div>
+            </section>
+
+            <!-- 16. KABLO HATTI (KONYA <-> MERSİN) -->
             <section id="cable-screen" class="screen screen-hidden flex flex-col p-5 bg-[#090812]">
                 <div class="flex items-center justify-between mb-3 shrink-0">
-                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-white">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-white active:scale-90 transition">
                         <i data-lucide="chevron-left" class="w-5 h-5"></i>
                     </button>
                     <span class="text-xs font-semibold uppercase tracking-wider text-cyan-300">Kablo Hattı</span>
@@ -118,97 +768,131 @@
 
                 <div class="glass rounded-2xl p-4 border border-cyan-400/20 flex-1 flex flex-col justify-between text-center">
                     <div>
-                        <p class="text-xs font-bold text-white">Konya ↔ Mersin Bağlantısı</p>
-                        <p class="text-[11px] text-slate-300 mt-1">Hattı tamamlamak için düğmelere dokun.</p>
+                        <p class="text-xs font-bold text-white">Konya - Mersin Bağlantısı</p>
+                        <p class="text-[11px] text-slate-300 mt-1">Hattı tamamlamak için üç düğmeyi de aktif et.</p>
                     </div>
                     <div id="cable-nodes" class="grid grid-cols-3 gap-2 my-4"></div>
-                    <p id="cable-status" class="text-xs font-semibold text-cyan-200 min-h-[20px]">Henüz bağlanmadı</p>
+                    <p id="cable-status" class="text-xs font-semibold text-cyan-200 min-h-[20px]">Bağlı düğüm: 0 / 3</p>
                 </div>
             </section>
 
-            <!-- Alt Sabit Çubuk -->
-                games: 'games-screen',
-                clock: 'clock-screen',
-                notes: 'notes-screen',
-                calc: 'calc-screen',
-                cable: 'cable-screen'
-            };
-            if (name === 'messages') {
-                const badge = document.getElementById('msg-badge');
-                if (badge) badge.classList.add('hidden');
-            }
-            if (name === 'weather') {
-                fetchMersinWeather();
-            }
-            if (name === 'calendar') {
-                renderCalendar();
-            }
-            if (name === 'clock') {
-                updateWorldClocks();
-            }
-            showScreen(routes[name] || 'home-screen');
-        }
-<!-- ... existing code ... -->
-        // Saat Uygulaması: Konya & Mersin
-        function updateWorldClocks() {
+        </main>
+
+        <!-- Alt Sabit Gezinme Çubuğu -->
+        <footer id="bottom-nav" class="hidden px-4 py-2 glass-strong border-t border-white/10 flex items-center justify-between shrink-0 z-30">
+            <button onclick="goHome()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold text-white active:scale-95 transition">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                <span>Ana Ekran</span>
+            </button>
+            <button onclick="openApp('music')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pink-500/20 text-xs font-semibold text-pink-200 active:scale-95 transition">
+                <i data-lucide="music" class="w-3.5 h-3.5"></i>
+                <span>Şarkı</span>
+            </button>
+        </footer>
+
+        <audio id="bg-audio" src="./sarki.mp3" preload="metadata"></audio>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Saat & Durum Çubuğu
+        function syncClocks() {
             const now = new Date();
             const hh = String(now.getHours()).padStart(2, '0');
             const mm = String(now.getMinutes()).padStart(2, '0');
-            const formatted = `${hh}:${mm}`;
-            const kEl = document.getElementById('world-clock-konya');
-            const mEl = document.getElementById('world-clock-mersin');
-            if (kEl) kEl.textContent = formatted;
-            if (mEl) mEl.textContent = formatted;
-        }
-        updateWorldClocks();
-        setInterval(updateWorldClocks, 15000);
+            const timeStr = `${hh}:${mm}`;
 
-        // Notlar Uygulaması
-        const noteInput = document.getElementById('custom-note-input');
-        if (noteInput) {
-            try {
-                const saved = localStorage.getItem('busra_phone_custom_note');
-                if (saved) noteInput.value = saved;
-            } catch (err) {}
-        }
-        function saveCustomNote() {
-            const statusEl = document.getElementById('note-save-status');
-            if (!noteInput) return;
-            try {
-                localStorage.setItem('busra_phone_custom_note', noteInput.value);
-            } catch (err) {}
-            if (statusEl) {
-                statusEl.textContent = 'Not kaydedildi.';
-                setTimeout(() => { statusEl.textContent = ''; }, 2000);
-            }
-        }
+            const lockClock = document.getElementById('lock-clock');
+            const statusBar = document.getElementById('status-bar-time');
+            const kClock = document.getElementById('world-clock-konya');
+            const mClock = document.getElementById('world-clock-mersin');
 
-        // Hesap Makinesi Uygulaması
-        let calcExpr = '';
-        const calcDisplay = document.getElementById('calc-display');
-        const calcPad = document.getElementById('calc-pad');
-        const calcButtons = [
-        const allScreens = [
+            if (lockClock) lockClock.textContent = timeStr;
+            if (statusBar) statusBar.textContent = timeStr;
+            if (kClock) kClock.textContent = timeStr;
+            if (mClock) mClock.textContent = timeStr;
+        }
+        syncClocks();
+        setInterval(syncClocks, 15000);
+
+        // Ekran Geçişleri
+        const allScreenIds = [
             'lock-screen', 'home-screen', 'messages-screen', 'music-screen',
-            'gallery-screen', 'calendar-screen', 'weather-screen', 'timer-screen',
-            'food-screen', 'netflix-screen', 'mlbb-screen', 'games-screen',
-            'clock-screen', 'notes-screen', 'calc-screen', 'cable-screen'
+            'birthday-screen', 'calendar-screen', 'weather-screen', 'timer-screen',
+            'food-screen', 'netflix-screen', 'games-screen', 'mlbb-screen',
+            'clock-screen', 'notes-screen', 'calc-screen', 'album-screen', 'cable-screen'
         ];
+
+        function showScreen(targetId) {
+            allScreenIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (id === targetId) {
+                    el.classList.remove('screen-hidden');
+                    el.classList.add('screen-active');
+                } else {
+                    el.classList.remove('screen-active');
+                    el.classList.add('screen-hidden');
+                }
+            });
+            const nav = document.getElementById('bottom-nav');
+            if (nav) {
+                if (targetId === 'lock-screen' || targetId === 'home-screen') {
+                    nav.classList.add('hidden');
+                } else {
+                    nav.classList.remove('hidden');
+                }
+            }
+            lucide.createIcons();
+        }
+
+        function unlockPhone() {
+            const input = document.getElementById('passcode-input');
+            const errorEl = document.getElementById('passcode-error');
+            const entered = input ? input.value.trim() : '';
+
+            if (entered !== '1701') {
+                if (errorEl) {
+                    errorEl.textContent = 'Şifre hatalı. Tekrar dene.';
+                }
+                if (input) {
+                    input.value = '';
+                    input.focus();
+                }
+                return;
+            }
+
+            if (errorEl) {
+                errorEl.textContent = '';
+            }
+            if (input) {
+                input.value = '';
+            }
+            showScreen('home-screen');
+            triggerConfetti();
+        }
+
+        function goHome() {
+            showScreen('home-screen');
+        }
+
         function openApp(name) {
             const routes = {
                 messages: 'messages-screen',
                 music: 'music-screen',
-                gallery: 'gallery-screen',
+                birthday: 'birthday-screen',
                 calendar: 'calendar-screen',
                 weather: 'weather-screen',
                 timer: 'timer-screen',
                 food: 'food-screen',
                 netflix: 'netflix-screen',
-                mlbb: 'mlbb-screen',
                 games: 'games-screen',
+                mlbb: 'mlbb-screen',
                 clock: 'clock-screen',
                 notes: 'notes-screen',
                 calc: 'calc-screen',
+                album: 'album-screen',
                 cable: 'cable-screen'
             };
             if (name === 'messages') {
@@ -222,49 +906,765 @@
                 renderCalendar();
             }
             if (name === 'clock') {
-                updateWorldClocks();
+                syncClocks();
             }
             showScreen(routes[name] || 'home-screen');
         }
-        // Saat Uygulaması: Konya & Mersin
-        function updateWorldClocks() {
-            const now = new Date();
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            const formatted = `${hh}:${mm}`;
-            const kEl = document.getElementById('world-clock-konya');
-            const mEl = document.getElementById('world-clock-mersin');
-            if (kEl) kEl.textContent = formatted;
-            if (mEl) mEl.textContent = formatted;
-        }
-        updateWorldClocks();
-        setInterval(updateWorldClocks, 15000);
 
-        // Notlar Uygulaması
-        const noteInput = document.getElementById('custom-note-input');
-        if (noteInput) {
-            try {
-                const saved = localStorage.getItem('busra_phone_custom_note');
-                if (saved) noteInput.value = saved;
-            } catch (err) {}
-        }
-        function saveCustomNote() {
-            const statusEl = document.getElementById('note-save-status');
-            if (!noteInput) return;
-            try {
-                localStorage.setItem('busra_phone_custom_note', noteInput.value);
-            } catch (err) {}
-            if (statusEl) {
-                statusEl.textContent = 'Not kaydedildi.';
-                setTimeout(() => { statusEl.textContent = ''; }, 2000);
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 70,
+                    spread: 65,
+                    origin: { y: 0.65 }
+                });
             }
         }
 
-        // Hesap Makinesi Uygulaması
+        // MESAJLAR: MANTIKLI VE EMOJİSİZ YANIT MOTORU
+        const chatBox = document.getElementById('chat-messages');
+        const chatStatus = document.getElementById('chat-status');
+
+        function addChatBubble(text, isUser) {
+            if (!chatBox) return;
+            const row = document.createElement('div');
+            row.className = isUser
+                ? 'self-end max-w-[82%] bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs leading-relaxed shadow'
+                : 'self-start max-w-[82%] glass text-slate-100 rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs leading-relaxed border border-white/10';
+            row.textContent = text;
+            chatBox.appendChild(row);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        addChatBubble("İyi ki doğdun Muhammet. 28 Aralık bugün, telefonumu açtığına göre istediğin gibi gezebilir ve bana yazabilirsin.", false);
+
+        const chatHistory = [
+            {
+                role: 'user',
+                parts: [{ text: "Merhaba Büşra, ben Muhammet. Bugün 28 Aralık, doğum günüm." }]
+            },
+            {
+                role: 'model',
+                parts: [{ text: "İyi ki doğdun Muhammet. 28 Aralık bugün, telefonumu açtığına göre istediğin gibi gezebilir ve bana yazabilirsin." }]
+            }
+        ];
+
+        function generateLogicalReply(rawInput) {
+            const lower = rawInput.toLocaleLowerCase('tr').trim();
+            const clean = lower.replace(/[^\p{L}\p{N}\s?!]/gu, ' ').replace(/\s+/g, ' ').trim();
+            const isQ = /\?|\b(mi|mı|mu|mü|ne|neden|niye|nasıl|nerede|nerde|kim|hangi|kaç|ne zaman)\b/i.test(clean);
+
+            if (/^(selam|slm|merhaba|mrb|hey|günaydın|iyi akşamlar|iyi geceler)\b/.test(clean) || /\b(naber|nasılsın|napıyorsun|ne yapıyorsun|keyifler nasıl)\b/.test(clean)) {
+                if (/\b(napıyorsun|ne yapıyorsun)\b/.test(clean)) {
+                    return "Seninle konuşuyorum, telefonun başındayım. Senin günün nasıl geçiyor?";
+                }
+                return "Selam, ben iyiyim. Bugün senin günün, nasıl hissediyorsun?";
+            }
+
+            if (/\b(doğum günü|doğdum|yaş|28 aralık|kutlu|hediye|pasta|sürpriz)\b/.test(clean)) {
+                return "28 Aralık senin günün, iyi ki doğdun. Seninle geçen her gün bana çok iyi geliyor.";
+            }
+
+            if (/\b(17 ocak|bir yıl|1 yıl|yıl dönümü|yıldönümü|ne kadar oldu|tanış)\b/.test(clean)) {
+                return "17 Ocak'tan bu yana birlikte yürüdüğümüz yol çok değerli, iyi ki varsın.";
+            }
+
+            if (/\b(kablo|kablolar|iş|çalış|mesai|montaj|hat|bağlantı)\b/.test(clean)) {
+                return "Kablolarla uğraşırken bile aklım sende. Çok yorulma, işin bitince dinlen.";
+            }
+
+            if (/\b(mersin|konya|şehir|mesafe|uzak|yol|gel|gelecek|özledim|özlem)\b/.test(clean)) {
+                return "Konya ile Mersin arasında mesafe olsa da aklım hep senin yanında. En kısa zamanda görüşürüz.";
+            }
+
+            if (/\b(oyun|mlbb|mobile legends|bıraktık|bırak|maç|rank|hero|oyna)\b/.test(clean)) {
+                return "Oyunu birlikte bırakmamız güzel oldu, şimdi gerçek hayatta birbirimize daha çok odaklanıyoruz.";
+            }
+
+            if (/\b(yemek|makarna|pizza|açım|acıktım|akşam yemeği|ye|tatlı)\b/.test(clean)) {
+                return "Yemek bölümünden makarna mı pizza mı seçtin? Aç kalma, güzel bir şeyler ye.";
+            }
+
+            if (/\b(seviyorum|aşk|aşkım|dünyam|her şeyim|şarkı|suno|takvim|film|netflix|albüm|güzel|harika|süper)\b/.test(clean)) {
+                return "Ben de seni çok seviyorum, iyi ki hayatımdasın. Albüme, şarkıya ve takvime de mutlaka bak.";
+            }
+
+            if (/^(tamam|tmm|ok|evet|evt|hayır|hyr|yok|he|hı|haha|hehe|vay|oha|cidden|gerçekten)[!.?]*$/i.test(clean)) {
+                if (/^(hayır|hyr|yok)$/i.test(clean)) {
+                    return "Öyle mi diyorsun? Ne demek istediğini açıkça anlat bakalım.";
+                }
+                return "Anladım, başka nelerden bahsetmek istersin?";
+            }
+
+            const words = clean.split(' ').filter(w => w.length > 2);
+            const lastWord = words.length ? words[words.length - 1] : '';
+
+            if (isQ) {
+                if (lastWord && !['misin', 'mısın', 'musun', 'müsün', 'eder', 'olur', 'var'].includes(lastWord)) {
+                    return `"${lastWord}" konusunda bence içinden geldiği gibi olması en iyisi. Sen ne dersin?`;
+                }
+                return "Bunun cevabı bence senin ne hissettiğinde saklı. Sen ne düşünüyorsun?";
+            }
+
+            if (lastWord && !['bir', 'için', 'gibi', 'daha', 'çok', 'ama', 've', 'ile', 'ben', 'sen', 'bu'].includes(lastWord)) {
+                return `"${lastWord}" deyince aklıma yine seninle yaptığımız sohbetler geldi. Devamını anlat bakalım.`;
+            }
+
+            return "Seni dinliyorum, bugün aklından neler geçiyor anlat bakalım.";
+        }
+
+        async function askBusraAssistant(userText) {
+            chatHistory.push({
+                role: 'user',
+                parts: [{ text: userText }]
+            });
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const systemInstructionText = "Sen Büşra'sın. Sevgilin Muhammet ile (bugün 28 Aralık doğum günü, 17 Ocak'tan beri birliktesiniz, Konya ile Mersin arası mesafe var, kablolarla iş yapıyor ve oyunu bıraktınız) doğal, samimi, mantıklı ve akıcı Türkçe ile konuş. Kesinlikle emoji kullanma, tek bir kelime veya anlamsız kelimeler tekrarlama, doğrudan yazdığı şeye mantıklı ve sıcak cevap ver.";
+
+            let delay = 1000;
+            for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: chatHistory,
+                            systemInstruction: {
+                                parts: [{ text: systemInstructionText }]
+                            }
+                        })
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                        if (aiText) {
+                            const cleanedAiText = aiText.replace(/[\p{Extended_Pictographic}\u200d]/gu, '').trim() || generateLogicalReply(userText);
+                            chatHistory.push({
+                                role: 'model',
+                                parts: [{ text: cleanedAiText }]
+                            });
+                            return cleanedAiText;
+                        }
+                    }
+                } catch (err) {
+                    // Ağ veya geçici hata durumunda geri dönüş yanıtına düş
+                }
+
+                if (attempt < 2) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+
+            const fallbackReply = generateLogicalReply(userText);
+            chatHistory.push({
+                role: 'model',
+                parts: [{ text: fallbackReply }]
+            });
+            return fallbackReply;
+        }
+
+        function sendChatMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) return;
+
+            addChatBubble(text, true);
+            input.value = '';
+
+            if (chatStatus) chatStatus.textContent = 'yazıyor...';
+            askBusraAssistant(text).then(reply => {
+                addChatBubble(reply, false);
+                if (chatStatus) chatStatus.textContent = 'çevrimiçi';
+            }).catch(() => {
+                addChatBubble(generateLogicalReply(text), false);
+                if (chatStatus) chatStatus.textContent = 'çevrimiçi';
+            });
+        }
+
+        // MÜZİK ÇALAR (DOĞRUDAN ÇALAN MELODİ MOTORU + SUNO AI MP3 YÜKLEME)
+        const audioEl = document.getElementById('bg-audio');
+        const musicSeek = document.getElementById('music-seek');
+        const EMBEDDED_SUNO_MP3 = "";
+        let synthCtx = null;
+        let synthTimer = null;
+        let synthStep = 0;
+        let synthPlaying = false;
+        let synthElapsed = 0;
+        const synthDuration = 42;
+
+        const melodyNotes = [
+            392.00, 440.00, 493.88, 587.33,
+            523.25, 493.88, 440.00, 392.00,
+            329.63, 392.00, 440.00, 493.88,
+            440.00, 392.00, 329.63, 293.66
+        ];
+
+        function playSynthTone(freq, durationSec) {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!synthCtx) synthCtx = new AudioContextClass();
+                if (synthCtx.state === 'suspended') synthCtx.resume();
+
+                const osc = synthCtx.createOscillator();
+                const gain = synthCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, synthCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, synthCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.08, synthCtx.currentTime + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0008, synthCtx.currentTime + durationSec);
+
+                osc.connect(gain);
+                gain.connect(synthCtx.destination);
+                osc.start();
+                osc.stop(synthCtx.currentTime + durationSec + 0.02);
+            } catch (e) {}
+        }
+
+        function startSynthPlayback() {
+            stopSynthPlayback(false);
+            synthPlaying = true;
+            setMusicPlayingState(true);
+            document.getElementById('music-dur').textContent = '0:42';
+            document.getElementById('music-note').textContent = 'Şarkı çalıyor.';
+
+            const tick = () => {
+                if (!synthPlaying) return;
+                const freq = melodyNotes[synthStep % melodyNotes.length];
+                playSynthTone(freq, 0.36);
+                synthStep++;
+                synthElapsed += 0.42;
+
+                if (synthElapsed >= synthDuration) {
+                    synthElapsed = 0;
+                    synthStep = 0;
+                }
+
+                musicSeek.value = (synthElapsed / synthDuration) * 100;
+                const sec = Math.floor(synthElapsed);
+                document.getElementById('music-cur').textContent = `0:${String(sec).padStart(2, '0')}`;
+            };
+
+            tick();
+            synthTimer = setInterval(tick, 420);
+        }
+
+        function stopSynthPlayback(resetState = true) {
+            synthPlaying = false;
+            if (synthTimer) {
+                clearInterval(synthTimer);
+                synthTimer = null;
+            }
+            if (resetState) {
+                setMusicPlayingState(false);
+            }
+        }
+
+        if (EMBEDDED_SUNO_MP3) {
+            audioEl.src = EMBEDDED_SUNO_MP3;
+            document.getElementById('music-note').textContent = "Suno AI sesli şarkısı hazır. Oynat'a bas.";
+        }
+
+        function setMusicPlayingState(playing) {
+            document.getElementById('music-play-icon').setAttribute('data-lucide', playing ? 'pause' : 'play');
+            document.getElementById('vinyl').classList.toggle('vinyl-paused', !playing);
+            document.getElementById('eq').classList.toggle('playing', playing);
+            lucide.createIcons();
+        }
+
+        function toggleMusic() {
+            if (audioEl.src) {
+                if (audioEl.paused) {
+                    audioEl.play().then(() => setMusicPlayingState(true)).catch(() => startSynthPlayback());
+                } else {
+                    audioEl.pause();
+                    setMusicPlayingState(false);
+                }
+                return;
+            }
+
+            if (synthPlaying) {
+                stopSynthPlayback(true);
+                document.getElementById('music-note').textContent = 'Duraklatıldı.';
+            } else {
+                startSynthPlayback();
+            }
+        }
+
+        function restartMusic() {
+            if (audioEl.src) {
+                audioEl.currentTime = 0;
+                audioEl.play().then(() => setMusicPlayingState(true)).catch(() => {});
+                return;
+            }
+            synthElapsed = 0;
+            synthStep = 0;
+            musicSeek.value = 0;
+            document.getElementById('music-cur').textContent = '0:00';
+            startSynthPlayback();
+        }
+
+        function handleAudioFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            stopSynthPlayback(false);
+            audioEl.src = URL.createObjectURL(file);
+            document.getElementById('music-title').textContent = file.name.replace(/\.[^/.]+$/, '');
+            document.getElementById('music-note').textContent = `Sesli şarkı yüklendi: ${file.name}`;
+            audioEl.play().then(() => setMusicPlayingState(true)).catch(() => {});
+        }
+
+        audioEl.addEventListener('timeupdate', () => {
+            if (!audioEl.duration) return;
+            musicSeek.value = (audioEl.currentTime / audioEl.duration) * 100;
+            const c = Math.floor(audioEl.currentTime);
+            const d = Math.floor(audioEl.duration);
+            document.getElementById('music-cur').textContent = `${Math.floor(c/60)}:${String(c%60).padStart(2,'0')}`;
+            document.getElementById('music-dur').textContent = `${Math.floor(d/60)}:${String(d%60).padStart(2,'0')}`;
+        });
+
+        audioEl.addEventListener('ended', () => setMusicPlayingState(false));
+
+        musicSeek.addEventListener('input', () => {
+            if (audioEl.src && audioEl.duration) {
+                audioEl.currentTime = (musicSeek.value / 100) * audioEl.duration;
+            } else {
+                synthElapsed = (musicSeek.value / 100) * synthDuration;
+                const sec = Math.floor(synthElapsed);
+                document.getElementById('music-cur').textContent = `0:${String(sec).padStart(2, '0')}`;
+            }
+        });
+
+        // ALBÜM UYGULAMASI (HAZIR FOTOĞRAF DOSYALARI + YENİ FOTOĞRAF EKLEME)
+        const albumItems = [
+            {
+                title: 'Anı 1',
+                tag: '28 Aralık',
+                note: 'Bu karedeki anı hiç unutmuyorum.',
+                gradient: 'from-pink-600/40 via-purple-700/40 to-slate-900',
+                photoUrl: './foto1.jpg'
+            },
+            {
+                title: 'Anı 2',
+                tag: '17 Ocak',
+                note: 'Birlikte yazdığımız en güzel sayfalardan biri.',
+                gradient: 'from-purple-600/40 via-indigo-700/40 to-slate-900',
+                photoUrl: './foto2.jpg'
+            },
+            {
+                title: 'Anı 3',
+                tag: 'Konya - Mersin',
+                note: 'Mesafelerin ötesinde hep aynı yerde.',
+                gradient: 'from-sky-600/40 via-blue-800/40 to-slate-900',
+                photoUrl: './foto3.jpg'
+            },
+            {
+                title: 'Anı 4',
+                tag: 'Özel Kare',
+                note: 'İyi ki varsın Muhammet.',
+                gradient: 'from-amber-600/35 via-orange-700/35 to-slate-900',
+                photoUrl: './foto4.jpg'
+            }
+        ];
+
+        function renderAlbumGrid() {
+            const grid = document.getElementById('album-grid');
+            const caption = document.getElementById('album-caption-box');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            albumItems.forEach(item => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `rounded-2xl p-3 border border-white/15 bg-gradient-to-br ${item.gradient} text-left flex flex-col justify-between h-28 active:scale-95 transition overflow-hidden relative`;
+
+                if (item.photoUrl) {
+                    const img = document.createElement('img');
+                    img.src = item.photoUrl;
+                    img.alt = item.title;
+                    img.className = 'absolute inset-0 w-full h-full object-cover opacity-80 pointer-events-none';
+                    img.onerror = () => {
+                        img.remove();
+                    };
+                    card.appendChild(img);
+
+                    const overlay = document.createElement('div');
+                    overlay.className = 'relative z-10 flex flex-col justify-between h-full';
+                    overlay.innerHTML = `
+                        <span class="self-start px-2 py-0.5 rounded-full bg-black/60 text-[10px] font-semibold text-white">${item.tag}</span>
+                        <span class="px-2 py-1 rounded-lg bg-black/65 text-xs font-bold text-white truncate">${item.title}</span>
+                    `;
+                    card.appendChild(overlay);
+                } else {
+                    card.innerHTML = `
+                        <span class="text-[10px] font-semibold text-pink-200 uppercase">${item.tag}</span>
+                        <div>
+                            <div class="text-sm font-bold text-white">${item.title}</div>
+                            <div class="text-[10px] text-slate-300 mt-0.5">Notu açmak için dokun</div>
+                        </div>
+                    `;
+                }
+
+                card.onclick = () => {
+                    if (caption) caption.textContent = `${item.title}: ${item.note}`;
+                };
+                grid.appendChild(card);
+            });
+        }
+        renderAlbumGrid();
+
+        function handleAlbumPhotos(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    albumItems.unshift({
+                        title: file.name.replace(/\.[^/.]+$/, ''),
+                        tag: 'Yeni Kare',
+                        note: 'Albüme yeni fotoğraf eklendi.',
+                        gradient: 'from-pink-600/40 to-purple-800/40',
+                        photoUrl: reader.result
+                    });
+                    renderAlbumGrid();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // TAKVİM (GERÇEK AYLIK GÖRÜNÜM + 28 ARALIK & 17 OCAK)
+        let calYear = 2026;
+        let calMonth = 11; // Aralık = 11, Ocak = 0
+
+        const monthNamesTr = [
+            'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+            'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+        ];
+
+        function changeCalendarMonth(delta) {
+            calMonth += delta;
+            if (calMonth < 0) {
+                calMonth = 11;
+                calYear--;
+            } else if (calMonth > 11) {
+                calMonth = 0;
+                calYear++;
+            }
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const titleEl = document.getElementById('cal-month-title');
+            const gridEl = document.getElementById('cal-grid');
+            const detailEl = document.getElementById('cal-event-detail');
+            if (!titleEl || !gridEl) return;
+
+            titleEl.textContent = `${monthNamesTr[calMonth]} ${calYear}`;
+            gridEl.innerHTML = '';
+
+            const firstDay = new Date(calYear, calMonth, 1);
+            let startOffset = firstDay.getDay() - 1;
+            if (startOffset < 0) startOffset = 6;
+            const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+            for (let i = 0; i < startOffset; i++) {
+                const blank = document.createElement('div');
+                gridEl.appendChild(blank);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isDec28 = calMonth === 11 && day === 28;
+                const isJan17 = calMonth === 0 && day === 17;
+
+                let cls = 'h-9 rounded-xl flex flex-col items-center justify-center font-semibold transition active:scale-90 ';
+                if (isDec28) {
+                    cls += 'bg-pink-600 text-white shadow';
+                } else if (isJan17) {
+                    cls += 'bg-purple-600 text-white shadow';
+                } else {
+                    cls += 'bg-white/5 text-slate-200 hover:bg-white/10';
+                }
+
+                btn.className = cls;
+                btn.textContent = day;
+
+                btn.onclick = () => {
+                    if (!detailEl) return;
+                    if (isDec28) {
+                        detailEl.textContent = `28 Aralık ${calYear}: Muhammet'in doğum günü. İyi ki doğdun.`;
+                        triggerConfetti();
+                    } else if (isJan17) {
+                        detailEl.textContent = `17 Ocak ${calYear}: Hikayemizin başlangıcı. Oyunu bırakıp gerçek dünyayı seçtiğimiz gün.`;
+                    } else {
+                        detailEl.textContent = `${day} ${monthNamesTr[calMonth]} ${calYear}: Her gün seninle daha güzel.`;
+                    }
+                };
+                gridEl.appendChild(btn);
+            }
+        }
+        renderCalendar();
+
+        // HAVA DURUMU (MERSİN)
+        async function fetchMersinWeather() {
+            const tempEl = document.getElementById('weather-temp');
+            const descEl = document.getElementById('weather-desc');
+            const windEl = document.getElementById('weather-wind');
+            try {
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=36.8121&longitude=34.6415&current=temperature_2m,wind_speed_10m,weather_code');
+                const data = await res.json();
+                if (data && data.current) {
+                    tempEl.textContent = `${Math.round(data.current.temperature_2m)}°`;
+                    windEl.textContent = `${Math.round(data.current.wind_speed_10m)} km/s`;
+                    const code = data.current.weather_code;
+                    if (code === 0) descEl.textContent = 'Açık ve güneşli';
+                    else if (code <= 3) descEl.textContent = 'Parçalı bulutlu';
+                    else if (code >= 51 && code <= 67) descEl.textContent = 'Yağmurlu';
+                    else descEl.textContent = 'Mevsim normallerinde';
+                }
+            } catch (e) {
+                if (tempEl) tempEl.textContent = '16°';
+                if (descEl) descEl.textContent = 'Parçalı bulutlu';
+                if (windEl) windEl.textContent = '12 km/s';
+            }
+        }
+
+        // GERİ SAYIM (28 ARALIK)
+        function updateCountdown() {
+            const now = new Date();
+            let target = new Date(now.getFullYear(), 11, 28, 0, 0, 0);
+            if (now > target) {
+                target = new Date(now.getFullYear() + 1, 11, 28, 0, 0, 0);
+            }
+            const diff = Math.max(0, target - now);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            const dEl = document.getElementById('cd-days');
+            const hEl = document.getElementById('cd-hours');
+            const mEl = document.getElementById('cd-mins');
+            const sEl = document.getElementById('cd-secs');
+            if (dEl) dEl.textContent = String(days).padStart(2, '0');
+            if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+            if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+            if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // YEMEK SEÇİMİ
+        function chooseFood(choice) {
+            const res = document.getElementById('food-result');
+            if (!res) return;
+            res.classList.remove('hidden');
+            res.textContent = `${choice} seçildi. Başka bir gün ben sana onu söyleyeceğim, söz.`;
+        }
+
+        // NETFLIX TOP 10 (KONU ÖZETLİ)
+        const netflixMovies = [
+            { title: 'Kablolar Arasında Bir Akşam', genre: 'Romantik • 1s 48dk', plot: 'Konya ile Mersin arasında uzanan hatların ardında, iki kişinin birbirine duyduğu özlem ve gerçek dünyada buluşma hayali.' },
+            { title: '28 Aralık Sinyali', genre: 'Dram • 2s 05dk', plot: 'Doğum günü sabahı açılan eski bir telefon, unutulmamış sözleri ve yeni bir başlangıcın kapısını aralar.' },
+            { title: 'On Yedi Ocak', genre: 'Romantik • 1s 54dk', plot: 'Sıradan bir günde başlayan sohbetin zamanla hayatın merkezine dönüşmesini anlatan samimi bir hikaye.' },
+            { title: 'Oyundan Gerçeğe', genre: 'Komedi • 1s 42dk', plot: 'Ekran başında geçen geceleri geride bırakıp gerçek anların değerini keşfeden iki kişinin hikayesi.' },
+            { title: 'Mersin Rüzgarı', genre: 'Macera • 2s 01dk', plot: 'Sahil yolunda esen rüzgar ve uzun yolculukların ardından gelen sıcak bir kavuşma.' },
+            { title: 'Konya Yolunda', genre: 'Dram • 1s 50dk', plot: 'Mesafelerin yalnızca kilometrelerden ibaret olduğunu gösteren bir yol hikayesi.' },
+            { title: 'Gece Vardiyası', genre: 'Gerilim • 1s 38dk', plot: 'Uykusuz saatlerde tamamlanan işlerin ardından gelen huzurlu sabah kahvesi.' },
+            { title: 'Son Hat', genre: 'Bilim Kurgu • 1s 59dk', plot: 'Tüm bağlantılar koparken kalpten gelen tek bir sinyalin her şeyi değiştirmesi.' },
+            { title: 'İki Şehir Bir Kalp', genre: 'Romantik • 2s 10dk', plot: 'Farklı şehirlerde nefes alan ama aynı hayalleri kuran iki insanın öyküsü.' },
+            { title: 'Yeni Yaş', genre: 'Aile • 1s 45dk', plot: 'Yeni bir yaşa girerken geçmişteki tüm güzel anıların bir araya geldiği kutlama.' }
+        ];
+
+        const netflixListEl = document.getElementById('netflix-list');
+        if (netflixListEl) {
+            netflixMovies.forEach((m, idx) => {
+                const card = document.createElement('div');
+                card.className = 'glass rounded-2xl p-3.5 border border-white/10 cursor-pointer hover:bg-white/10 transition';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-xl font-black text-red-500 w-5 text-center shrink-0">${idx + 1}</span>
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-white truncate">${m.title}</div>
+                                <div class="text-[10px] text-slate-400">${m.genre}</div>
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-red-300 shrink-0">Konu</span>
+                    </div>
+                    <p class="hidden mt-2.5 pt-2.5 border-t border-white/10 text-[11px] text-slate-200 leading-relaxed">${m.plot}</p>
+                `;
+                card.onclick = () => {
+                    const p = card.querySelector('p');
+                    if (p) p.classList.toggle('hidden');
+                };
+                netflixListEl.appendChild(card);
+            });
+        }
+
+        // OYUNLAR: HAT YAKALAMA, REFLEKS, XOX
+        let gameScore = 0;
+        let catchTimer = null;
+
+        function moveCatchTarget() {
+            const arena = document.getElementById('catch-arena');
+            const target = document.getElementById('catch-target');
+            if (!arena || !target) return;
+            const maxX = Math.max(10, arena.clientWidth - target.clientWidth - 12);
+            const maxY = Math.max(10, arena.clientHeight - target.clientHeight - 12);
+            target.style.left = `${Math.floor(Math.random() * maxX)}px`;
+            target.style.top = `${Math.floor(Math.random() * maxY)}px`;
+        }
+
+        function hitCatchTarget() {
+            gameScore += 10;
+            const scoreEl = document.getElementById('game-score');
+            if (scoreEl) scoreEl.textContent = String(gameScore);
+            moveCatchTarget();
+        }
+
+        function resetCatchGame() {
+            gameScore = 0;
+            const scoreEl = document.getElementById('game-score');
+            if (scoreEl) scoreEl.textContent = '0';
+            moveCatchTarget();
+        }
+        catchTimer = setInterval(moveCatchTarget, 1100);
+
+        let reflexState = 'idle';
+        let reflexStart = 0;
+        let reflexTimeout = null;
+        let reflexBest = null;
+
+        function handleReflexClick() {
+            const box = document.getElementById('reflex-box');
+            if (!box) return;
+            if (reflexState === 'idle') {
+                reflexState = 'waiting';
+                box.className = 'w-full py-5 rounded-xl bg-rose-600 text-white text-xs font-bold transition';
+                box.textContent = 'Yeşil olunca dokun...';
+                reflexTimeout = setTimeout(() => {
+                    reflexState = 'ready';
+                    reflexStart = Date.now();
+                    box.className = 'w-full py-5 rounded-xl bg-emerald-500 text-white text-xs font-bold transition';
+                    box.textContent = 'ŞİMDİ DOKUN!';
+                }, 1100 + Math.random() * 1800);
+            } else if (reflexState === 'waiting') {
+                clearTimeout(reflexTimeout);
+                reflexState = 'idle';
+                box.className = 'w-full py-5 rounded-xl bg-slate-800 text-white text-xs font-bold transition';
+                box.textContent = 'Erken dokundun. Tekrar dene';
+            } else if (reflexState === 'ready') {
+                const ms = Date.now() - reflexStart;
+                reflexState = 'idle';
+                if (reflexBest === null || ms < reflexBest) {
+                    reflexBest = ms;
+                    const bestEl = document.getElementById('reflex-best');
+                    if (bestEl) bestEl.textContent = `En iyi: ${ms} ms`;
+                }
+                gameScore += 5;
+                const scoreEl = document.getElementById('game-score');
+                if (scoreEl) scoreEl.textContent = String(gameScore);
+                box.className = 'w-full py-5 rounded-xl bg-slate-800 text-white text-xs font-bold transition';
+                box.textContent = `${ms} ms. Tekrar dene`;
+            }
+        }
+
+        let xoxBoardState = Array(9).fill('');
+        let xoxEnded = false;
+
+        function renderXOX() {
+            const board = document.getElementById('xox-board');
+            if (!board) return;
+            board.innerHTML = '';
+            xoxBoardState.forEach((cell, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'h-12 rounded-xl bg-white/10 border border-white/15 text-lg font-extrabold text-white active:scale-95 transition';
+                btn.textContent = cell;
+                btn.onclick = () => playXOX(idx);
+                board.appendChild(btn);
+            });
+        }
+
+        function checkXOXWin(player) {
+            const lines = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8],
+                [0, 3, 6], [1, 4, 7], [2, 5, 8],
+                [0, 4, 8], [2, 4, 6]
+            ];
+            return lines.some(line => line.every(i => xoxBoardState[i] === player));
+        }
+
+        function playXOX(idx) {
+            const status = document.getElementById('xox-status');
+            if (xoxEnded || xoxBoardState[idx]) return;
+            xoxBoardState[idx] = 'X';
+            if (checkXOXWin('X')) {
+                if (status) status.textContent = 'Kazandın.';
+                xoxEnded = true;
+                renderXOX();
+                return;
+            }
+            const empty = xoxBoardState.map((v, i) => v === '' ? i : -1).filter(i => i !== -1);
+            if (!empty.length) {
+                if (status) status.textContent = 'Berabere.';
+                xoxEnded = true;
+                renderXOX();
+                return;
+            }
+            const pick = empty[Math.floor(Math.random() * empty.length)];
+            xoxBoardState[pick] = 'O';
+            if (checkXOXWin('O')) {
+                if (status) status.textContent = 'Telefon kazandı.';
+                xoxEnded = true;
+            }
+            renderXOX();
+        }
+
+        function resetXOX() {
+            xoxBoardState = Array(9).fill('');
+            xoxEnded = false;
+            const status = document.getElementById('xox-status');
+            if (status) status.textContent = 'Sıra sende (X)';
+            renderXOX();
+        }
+        renderXOX();
+
+        // NOTLAR
+        const customNoteEl = document.getElementById('custom-note-input');
+        if (customNoteEl) {
+            try {
+                const savedNote = localStorage.getItem('busra_phone_note_v1');
+                if (savedNote) customNoteEl.value = savedNote;
+            } catch (e) {}
+        }
+
+        function saveCustomNote() {
+            const st = document.getElementById('note-save-status');
+            if (!customNoteEl) return;
+            try {
+                localStorage.setItem('busra_phone_note_v1', customNoteEl.value);
+            } catch (e) {}
+            if (st) {
+                st.textContent = 'Not kaydedildi.';
+                setTimeout(() => { st.textContent = ''; }, 1800);
+            }
+        }
+
+        // HESAP MAKİNESİ
         let calcExpr = '';
-        const calcDisplay = document.getElementById('calc-display');
-        const calcPad = document.getElementById('calc-pad');
-        const calcButtons = [
+        const calcDisplayEl = document.getElementById('calc-display');
+        const calcPadEl = document.getElementById('calc-pad');
+        const calcKeys = [
             'C', '/', '*', '⌫',
             '7', '8', '9', '-',
             '4', '5', '6', '+',
@@ -272,82 +1672,85 @@
             '0', '.', '', ''
         ];
 
-        function refreshCalcDisplay() {
-            if (calcDisplay) calcDisplay.textContent = calcExpr || '0';
+        function updateCalcScreen() {
+            if (calcDisplayEl) calcDisplayEl.textContent = calcExpr || '0';
         }
 
-        function pressCalc(key) {
-            if (!key) return;
-            if (key === 'C') {
+        function handleCalcKey(k) {
+            if (!k) return;
+            if (k === 'C') {
                 calcExpr = '';
-            } else if (key === '⌫') {
+            } else if (k === '⌫') {
                 calcExpr = calcExpr.slice(0, -1);
-            } else if (key === '=') {
+            } else if (k === '=') {
                 if (!calcExpr) return;
                 try {
                     if (/^[0-9+\-*/.() ]+$/.test(calcExpr)) {
-                        const result = Function('"use strict";return (' + calcExpr + ')')();
-                        calcExpr = Number.isFinite(result) ? String(Math.round(result * 1000000) / 1000000) : 'Hata';
+                        const val = Function('"use strict";return (' + calcExpr + ')')();
+                        calcExpr = Number.isFinite(val) ? String(Math.round(val * 1000000) / 1000000) : 'Hata';
                     }
                 } catch (e) {
                     calcExpr = 'Hata';
                 }
             } else {
                 if (calcExpr === 'Hata') calcExpr = '';
-                calcExpr += key;
+                calcExpr += k;
             }
-            refreshCalcDisplay();
+            updateCalcScreen();
         }
 
-        if (calcPad) {
-            calcButtons.forEach((label) => {
-                if (!label) {
-                    const spacer = document.createElement('div');
-                    calcPad.appendChild(spacer);
+        if (calcPadEl) {
+            calcKeys.forEach(k => {
+                if (!k) {
+                    calcPadEl.appendChild(document.createElement('div'));
                     return;
                 }
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                const isOp = ['/', '*', '-', '+', '='].includes(label);
+                const isOp = ['/', '*', '-', '+', '='].includes(k);
                 btn.className = `rounded-2xl text-sm font-bold transition active:scale-95 ${
-                    label === '='
+                    k === '='
                         ? 'bg-pink-600 text-white'
                         : isOp
                             ? 'bg-purple-500/25 text-purple-200 border border-purple-400/20'
                             : 'glass text-white hover:bg-white/10'
                 }`;
-                btn.textContent = label;
-                btn.onclick = () => pressCalc(label);
-                calcPad.appendChild(btn);
+                btn.textContent = k;
+                btn.onclick = () => handleCalcKey(k);
+                calcPadEl.appendChild(btn);
             });
         }
 
-        // Kablo Hattı (Konya <-> Mersin)
-        const cableNodesEl = document.getElementById('cable-nodes');
-        const cableStatusEl = document.getElementById('cable-status');
-        let cableActive = [false, false, false];
-        if (cableNodesEl) {
-            const labels = ['Konya', 'Hat', 'Mersin'];
-            labels.forEach((lbl, idx) => {
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.className = 'py-3 rounded-xl glass border border-white/15 text-xs font-bold text-slate-300 transition active:scale-95';
-                b.textContent = lbl;
-                b.onclick = () => {
-                    cableActive[idx] = !cableActive[idx];
-                    b.className = cableActive[idx]
+        // KABLO HATTI (KONYA <-> MERSİN)
+        const cableNodesContainer = document.getElementById('cable-nodes');
+        const cableStatusLabel = document.getElementById('cable-status');
+        const cableStates = [false, false, false];
+
+        if (cableNodesContainer) {
+            ['Konya', 'Hat', 'Mersin'].forEach((label, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'py-3 rounded-xl glass border border-white/15 text-xs font-bold text-slate-300 transition active:scale-95';
+                btn.textContent = label;
+                btn.onclick = () => {
+                    cableStates[i] = !cableStates[i];
+                    btn.className = cableStates[i]
                         ? 'py-3 rounded-xl bg-cyan-500/30 border border-cyan-300 text-xs font-bold text-white transition active:scale-95'
                         : 'py-3 rounded-xl glass border border-white/15 text-xs font-bold text-slate-300 transition active:scale-95';
-                    if (cableActive.every(Boolean)) {
-                        if (cableStatusEl) cableStatusEl.textContent = 'Bağlantı kuruldu: Konya ve Mersin tek hatta buluştu.';
-                        if (typeof triggerConfetti === 'function') triggerConfetti();
-                    } else if (cableStatusEl) {
-                        cableStatusEl.textContent = `Bağlı düğüm: ${cableActive.filter(Boolean).length} / 3`;
+
+                    const activeCount = cableStates.filter(Boolean).length;
+                    if (cableStatusLabel) {
+                        if (activeCount === 3) {
+                            cableStatusLabel.textContent = 'Bağlantı kuruldu: Konya ve Mersin tek hatta buluştu.';
+                            triggerConfetti();
+                        } else {
+                            cableStatusLabel.textContent = `Bağlı düğüm: ${activeCount} / 3`;
+                        }
                     }
                 };
-                cableNodesEl.appendChild(b);
+                cableNodesContainer.appendChild(btn);
             });
         }
-
-        // Kablo Hattı (Konya <-> Mersin)
-<!-- ... existing code ... -->
+    </script>
+</body>
+</html>
