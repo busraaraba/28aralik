@@ -17,46 +17,63 @@
         }
         body {
             font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at top left, #24103d, #090910 55%, #0c192e);
-            color: #f8fafc;
+            background: radial-gradient(circle at top left, #f3e8ff, #f8f5f2 55%, #e8eef8);
+            color: #1e293b;
             overflow: hidden;
             height: 100dvh;
             width: 100vw;
             margin: 0;
         }
         .glass {
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.22);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.35);
         }
         .glass-dark {
-            background: rgba(9, 10, 18, 0.78);
+            background: rgba(24, 24, 34, 0.62);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
         }
         .orb {
             position: fixed;
             border-radius: 50%;
-            filter: blur(85px);
-            opacity: 0.42;
+            filter: blur(90px);
+            opacity: 0.35;
             z-index: 0;
             pointer-events: none;
         }
         .orb-1 {
             width: 280px;
             height: 280px;
-            background: #9333ea;
+            background: #e9d5ff;
             top: -70px;
             left: -50px;
         }
         .orb-2 {
             width: 260px;
             height: 260px;
-            background: #ec4899;
+            background: #fbcfe8;
             bottom: -60px;
             right: -50px;
+        }
+        /* Telefon içine özel duvar kâğıdı katmanı */
+        #phone-wallpaper {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-image: url("./arkaplan.jpg"), url("./arkaplan.png"), url("./arkaplan.jpeg"), linear-gradient(155deg, rgba(168, 139, 196, 0.52), rgba(214, 166, 185, 0.48), rgba(143, 173, 209, 0.55));
+            background-size: cover;
+            background-position: center;
+            transition: background-image 0.35s ease;
+        }
+        #phone-wallpaper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 17, 28, 0.28);
+            pointer-events: none;
         }
         .screen {
             transition: opacity 0.25s ease, transform 0.25s ease;
@@ -74,6 +91,7 @@
             transform: scale(1);
             position: relative;
             height: 100%;
+            z-index: 1;
         }
         .ios-icon {
             transition: transform 0.18s ease;
@@ -95,7 +113,7 @@
             width: 5px;
             height: 8px;
             border-radius: 99px;
-            background: linear-gradient(to top, #38bdf8, #a855f7, #ec4899);
+            background: linear-gradient(to top, #7dd3fc, #c4b5fd, #f9a8d4);
             transition: height 0.2s ease;
         }
         .playing .eq-bar {
@@ -114,50 +132,52 @@
             width: 4px;
         }
         ::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.22);
             border-radius: 99px;
         }
     </style>
 </head>
-<body class="flex items-center justify-center relative">
+<body class="flex items-center justify-center relative text-white">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
 
-    <div class="relative z-10 w-full h-full sm:w-[410px] sm:h-[820px] sm:max-h-[94dvh] sm:rounded-[2.8rem] sm:border sm:border-white/15 sm:shadow-[0_0_60px_rgba(147,51,234,0.25)] overflow-hidden flex flex-col glass-dark">
+    <div class="relative z-10 w-full h-full sm:w-[410px] sm:h-[820px] sm:max-h-[94dvh] sm:rounded-[2.8rem] sm:border sm:border-white/30 sm:shadow-[0_24px_70px_rgba(30,27,46,0.28)] overflow-hidden flex flex-col glass-dark">
+        <!-- Gerçekçi Telefon Duvar Kâğıdı Katmanı -->
+        <div id="phone-wallpaper"></div>
 
         <!-- Üst Durum Çubuğu -->
-        <header class="px-5 pt-4 pb-2.5 flex items-center justify-between text-xs font-medium text-slate-200 shrink-0 z-20">
+        <header class="px-5 pt-4 pb-2.5 flex items-center justify-between text-xs font-medium text-white/95 shrink-0 z-20 relative drop-shadow-sm">
             <span id="status-clock" class="font-bold tracking-wide">12:00</span>
-            <span class="text-[11px] text-purple-200/90">Konya - Mersin</span>
+            <span class="text-[11px] text-white/85">Konya - Mersin</span>
             <div class="flex items-center gap-1.5">
-                <i data-lucide="wifi" class="w-3.5 h-3.5 text-sky-300"></i>
-                <i data-lucide="battery-charging" class="w-4 h-4 text-emerald-400"></i>
+                <i data-lucide="wifi" class="w-3.5 h-3.5 text-white/90"></i>
+                <i data-lucide="battery-charging" class="w-4 h-4 text-emerald-300"></i>
             </div>
         </header>
 
         <!-- Ana Ekran Alanı -->
-        <main class="relative flex-1 overflow-hidden">
+        <main class="relative flex-1 overflow-hidden z-10">
 
             <!-- 1. KİLİT / ŞİFRE EKRANI (1701) -->
-            <section id="lock-screen" class="screen screen-active flex flex-col justify-between p-5 bg-gradient-to-b from-[#1e1035]/90 via-[#0d0b18]/95 to-[#080810]">
+            <section id="lock-screen" class="screen screen-active flex flex-col justify-between p-5 bg-black/25 backdrop-blur-[2px]">
                 <div class="text-center mt-2">
-                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass text-[11px] text-pink-200 mb-2">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass text-[11px] text-white/95 mb-2">
                         <i data-lucide="lock" class="w-3.5 h-3.5"></i> Kilitli Ekran
                     </div>
-                    <div id="lock-time" class="text-5xl font-extrabold tracking-tight text-white">12:00</div>
-                    <div id="lock-date" class="text-xs text-purple-200 mt-1">28 Aralık</div>
-                    <p class="text-xs text-slate-300 mt-2">Telefonu açmak için 4 haneli şifreyi gir</p>
+                    <div id="lock-time" class="text-5xl font-extrabold tracking-tight text-white drop-shadow">12:00</div>
+                    <div id="lock-date" class="text-xs text-white/90 mt-1 drop-shadow">28 Aralık</div>
+                    <p class="text-xs text-white/85 mt-2">Telefonu açmak için 4 haneli şifreyi gir</p>
                 </div>
 
                 <!-- 4 Haneli Pin Göstergesi -->
                 <div class="flex flex-col items-center my-2">
                     <div id="pin-dots" class="flex items-center gap-4 mb-2">
-                        <span class="w-3.5 h-3.5 rounded-full border border-white/50 bg-transparent transition"></span>
-                        <span class="w-3.5 h-3.5 rounded-full border border-white/50 bg-transparent transition"></span>
-                        <span class="w-3.5 h-3.5 rounded-full border border-white/50 bg-transparent transition"></span>
-                        <span class="w-3.5 h-3.5 rounded-full border border-white/50 bg-transparent transition"></span>
+                        <span class="w-3.5 h-3.5 rounded-full border border-white/70 bg-transparent transition"></span>
+                        <span class="w-3.5 h-3.5 rounded-full border border-white/70 bg-transparent transition"></span>
+                        <span class="w-3.5 h-3.5 rounded-full border border-white/70 bg-transparent transition"></span>
+                        <span class="w-3.5 h-3.5 rounded-full border border-white/70 bg-transparent transition"></span>
                     </div>
-                    <p id="pin-error" class="text-xs text-rose-400 h-4 font-medium"></p>
+                    <p id="pin-error" class="text-xs text-rose-200 h-4 font-medium"></p>
                 </div>
 
                 <!-- Tuş Takımı -->
@@ -171,154 +191,178 @@
                     <button type="button" onclick="pressPin('7')" class="h-14 rounded-2xl glass text-lg font-bold text-white active:scale-95 transition">7</button>
                     <button type="button" onclick="pressPin('8')" class="h-14 rounded-2xl glass text-lg font-bold text-white active:scale-95 transition">8</button>
                     <button type="button" onclick="pressPin('9')" class="h-14 rounded-2xl glass text-lg font-bold text-white active:scale-95 transition">9</button>
-                    <button type="button" onclick="clearPin()" class="h-14 rounded-2xl bg-white/5 text-xs font-semibold text-slate-300 active:scale-95 transition">Temizle</button>
+                    <button type="button" onclick="clearPin()" class="h-14 rounded-2xl glass text-xs font-semibold text-white/90 active:scale-95 transition">Temizle</button>
                     <button type="button" onclick="pressPin('0')" class="h-14 rounded-2xl glass text-lg font-bold text-white active:scale-95 transition">0</button>
-                    <button type="button" onclick="backspacePin()" class="h-14 rounded-2xl bg-white/5 flex items-center justify-center text-slate-200 active:scale-95 transition" title="Sil">
+                    <button type="button" onclick="backspacePin()" class="h-14 rounded-2xl glass flex items-center justify-center text-white active:scale-95 transition" title="Sil">
                         <i data-lucide="delete" class="w-5 h-5"></i>
                     </button>
                 </div>
             </section>
 
-            <!-- 2. ANA EKRAN -->
-            <section id="home-screen" class="screen screen-hidden flex flex-col justify-between p-4 overflow-y-auto">
-                <div class="glass rounded-3xl p-4 mb-3 shrink-0">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-[11px] text-pink-300 font-semibold">28 Aralık • Özel Gün</p>
-                            <h1 class="text-lg font-extrabold text-white mt-0.5">İyi ki doğdun Muhammet</h1>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-400/30 text-[10px] text-purple-200 font-semibold">17 Ocak</span>
+            <!-- 2. ANA EKRAN (2 SAYFA / SEKME) -->
+            <section id="home-screen" class="screen screen-hidden flex flex-col justify-between p-4 overflow-hidden">
+                <div class="glass rounded-3xl px-4 py-3 mb-2 shrink-0 flex items-center justify-between">
+                    <div>
+                        <p class="text-[11px] text-rose-100 font-semibold">28 Aralık • Özel Gün</p>
+                        <h1 class="text-base font-extrabold text-white mt-0.5 drop-shadow-sm">İyi ki doğdun Muhammet</h1>
                     </div>
+                    <span class="px-2.5 py-1 rounded-full bg-white/20 border border-white/25 text-[10px] text-white font-semibold">17 Ocak</span>
                 </div>
 
-                <div class="grid grid-cols-4 gap-y-4 gap-x-2 my-auto">
-                    <button type="button" onclick="openApp('messages')" class="ios-icon flex flex-col items-center gap-1 relative">
-                        <span id="msg-badge" class="absolute -top-1 right-2 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">1</span>
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg">
-                            <i data-lucide="message-circle" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <span class="text-[11px] text-white/95">Mesajlar</span>
-                    </button>
+                <!-- Yatay Kaydırılabilir 2 Ana Ekran Sekmesi -->
+                <div id="home-pages" class="flex-1 flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar" style="scrollbar-width: none;" onscroll="handleHomeScroll()">
 
-                    <button type="button" onclick="openApp('music')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center shadow-lg">
-                            <i data-lucide="music" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <span class="text-[11px] text-white/95">Müzik</span>
-                    </button>
+                    <!-- SEKME 1: İletişim, Anılar & Günlük Araçlar -->
+                    <div class="w-full shrink-0 snap-start px-1 py-2 flex flex-col justify-center">
+                        <div class="grid grid-cols-4 gap-y-5 gap-x-2">
+                            <button type="button" onclick="openApp('messages')" class="ios-icon flex flex-col items-center gap-1.5 relative">
+                                <span id="msg-badge" class="absolute -top-1 right-2 w-5 h-5 rounded-full bg-rose-400 text-slate-950 text-[10px] font-bold flex items-center justify-center shadow">1</span>
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-emerald-300 to-teal-500 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="message-circle" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Mesajlar</span>
+                            </button>
 
-                    <button type="button" onclick="openApp('album')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-fuchsia-500 to-purple-700 flex items-center justify-center shadow-lg">
-                            <i data-lucide="images" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <span class="text-[11px] text-white/95">Albüm</span>
-                    </button>
+                            <button type="button" onclick="openApp('music')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-rose-300 to-pink-500 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="music" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Müzik</span>
+                            </button>
 
-                    <button type="button" onclick="openApp('calendar')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-red-500 to-rose-700 flex flex-col items-center justify-center shadow-lg leading-none">
-                            <span class="text-[9px] font-bold text-white/90">ARA</span>
-                            <span class="text-xl font-extrabold text-white">28</span>
-                        </div>
-                        <span class="text-[11px] text-white/95">Takvim</span>
-                    </button>
+                            <button type="button" onclick="openApp('album')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-purple-300 to-indigo-500 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="images" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Albüm</span>
+                            </button>
 
-                    <button type="button" onclick="openApp('weather')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg">
-                            <i data-lucide="cloud-sun" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <span class="text-[11px] text-white/95">Hava</span>
-                    </button>
+                            <button type="button" onclick="openApp('calendar')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-rose-400 to-red-500 flex flex-col items-center justify-center shadow-md leading-none border border-white/25">
+                                    <span class="text-[9px] font-bold text-white/95">ARA</span>
+                                    <span class="text-xl font-extrabold text-white">28</span>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Takvim</span>
+                            </button>
 
-                    <button type="button" onclick="openApp('timer')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-slate-600 to-slate-800 flex items-center justify-center shadow-lg border border-white/15">
-                            <i data-lucide="timer" class="w-7 h-7 text-pink-300"></i>
-                        </div>
-                        <span class="text-[11px] text-white/95">Sayaç</span>
-                    </button>
+                            <button type="button" onclick="openApp('weather')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-sky-300 to-blue-500 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="cloud-sun" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Hava</span>
+                            </button>
 
-                    <button type="button" onclick="openApp('food')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center shadow-lg">
-                            <i data-lucide="utensils" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <span class="text-[11px] text-white/95">Yemek</span>
-                    </button>
+                            <button type="button" onclick="openApp('timer')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-slate-500 to-slate-700 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="timer" class="w-7 h-7 text-rose-100"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Sayaç</span>
+                            </button>
 
-                    <button type="button" onclick="openApp('netflix')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-[#0b0b0e] border border-red-600/50 flex items-center justify-center shadow-lg">
-                            <span class="text-2xl font-black text-red-600">N</span>
-                        </div>
-                        <span class="text-[11px] text-white/95">Netflix</span>
-                    </button>
+                            <button type="button" onclick="openApp('food')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="utensils" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Yemek</span>
+                            </button>
 
-                    <button type="button" onclick="openApp('games')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-700 flex items-center justify-center shadow-lg">
-                            <i data-lucide="gamepad-2" class="w-7 h-7 text-white"></i>
+                            <button type="button" onclick="openApp('netflix')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-slate-900/85 border border-white/25 flex items-center justify-center shadow-md">
+                                    <span class="text-2xl font-black text-rose-400">N</span>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Netflix</span>
+                            </button>
                         </div>
-                        <span class="text-[11px] text-white/95">Oyunlar</span>
-                    </button>
+                    </div>
 
-                    <button type="button" onclick="openApp('mlbb')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center shadow-lg">
-                            <i data-lucide="swords" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <span class="text-[11px] text-white/95">MLBB</span>
-                    </button>
+                    <!-- SEKME 2: Eğlence, Araçlar & Özel Sayfa -->
+                    <div class="w-full shrink-0 snap-start px-1 py-2 flex flex-col justify-center">
+                        <div class="grid grid-cols-4 gap-y-5 gap-x-2">
+                            <button type="button" onclick="openApp('games')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-violet-400 to-indigo-600 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="gamepad-2" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Oyunlar</span>
+                            </button>
 
-                    <button type="button" onclick="openApp('clock')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-700 flex items-center justify-center shadow-lg">
-                            <i data-lucide="clock" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <span class="text-[11px] text-white/95">Saat</span>
-                    </button>
+                            <button type="button" onclick="openApp('mlbb')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="swords" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">MLBB</span>
+                            </button>
 
-                    <button type="button" onclick="openApp('notes')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-600 flex items-center justify-center shadow-lg">
-                            <i data-lucide="notebook-pen" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <span class="text-[11px] text-white/95">Notlar</span>
-                    </button>
+                            <button type="button" onclick="openApp('clock')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-indigo-400 to-purple-600 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="clock" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Saat</span>
+                            </button>
 
-                    <button type="button" onclick="openApp('calc')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-zinc-600 to-zinc-800 flex items-center justify-center shadow-lg border border-white/15">
-                            <i data-lucide="calculator" class="w-7 h-7 text-emerald-300"></i>
-                        </div>
-                        <span class="text-[11px] text-white/95">Hesap</span>
-                    </button>
+                            <button type="button" onclick="openApp('notes')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-yellow-300 to-amber-500 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="notebook-pen" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Notlar</span>
+                            </button>
 
-                    <button type="button" onclick="openApp('cable')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center shadow-lg">
-                            <i data-lucide="cable" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <span class="text-[11px] text-white/95">Kablo</span>
-                    </button>
+                            <button type="button" onclick="openApp('calc')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-zinc-500 to-zinc-700 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="calculator" class="w-7 h-7 text-emerald-200"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Hesap</span>
+                            </button>
 
-                    <button type="button" onclick="openApp('contacts')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center shadow-lg">
-                            <i data-lucide="users" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <span class="text-[11px] text-white/95">Kişiler</span>
-                    </button>
+                            <button type="button" onclick="openApp('cable')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-cyan-300 to-sky-500 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="cable" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Kablo</span>
+                            </button>
 
-                    <button type="button" onclick="openApp('todo')" class="ios-icon flex flex-col items-center gap-1">
-                        <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg">
-                            <i data-lucide="list-checks" class="w-7 h-7 text-white"></i>
+                            <button type="button" onclick="openApp('contacts')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-teal-300 to-emerald-500 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="users" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Kişiler</span>
+                            </button>
+
+                            <button type="button" onclick="openApp('todo')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-blue-300 to-indigo-500 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="list-checks" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Listemiz</span>
+                            </button>
+
+                            <button type="button" onclick="openApp('legacy')" class="ios-icon flex flex-col items-center gap-1.5">
+                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center shadow-md border border-white/25">
+                                    <i data-lucide="heart" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-white drop-shadow">Aşk</span>
+                            </button>
                         </div>
-                        <span class="text-[11px] text-white/95">Listemiz</span>
-                    </button>
+                    </div>
+
+                </div>
+
+                <!-- 2 Sekme Göstergesi (Geçiş Butonlu) -->
+                <div class="flex items-center justify-center gap-3 my-1.5 shrink-0">
+                    <button type="button" onclick="scrollHomePage(0)" aria-label="1. Sekme" class="h-2 rounded-full transition-all duration-300" id="page-dot-0"></button>
+                    <button type="button" onclick="scrollHomePage(1)" aria-label="2. Sekme" class="h-2 rounded-full transition-all duration-300" id="page-dot-1"></button>
                 </div>
 
                 <!-- Alt Dock -->
-                <div class="glass rounded-3xl p-2.5 flex items-center justify-around mt-3 shrink-0">
-                    <button type="button" onclick="openApp('messages')" class="p-2 rounded-2xl bg-emerald-500/20 text-emerald-300 active:scale-90 transition">
+                <div class="glass rounded-3xl p-2.5 flex items-center justify-around shrink-0">
+                    <button type="button" onclick="openApp('messages')" class="p-2 rounded-2xl bg-white/15 text-emerald-200 active:scale-90 transition">
                         <i data-lucide="message-circle" class="w-6 h-6"></i>
                     </button>
-                    <button type="button" onclick="openApp('music')" class="p-2 rounded-2xl bg-pink-500/20 text-pink-300 active:scale-90 transition">
+                    <button type="button" onclick="openApp('music')" class="p-2 rounded-2xl bg-white/15 text-rose-200 active:scale-90 transition">
                         <i data-lucide="music" class="w-6 h-6"></i>
                     </button>
-                    <button type="button" onclick="openApp('album')" class="p-2 rounded-2xl bg-purple-500/20 text-purple-300 active:scale-90 transition">
+                    <button type="button" onclick="openApp('album')" class="p-2 rounded-2xl bg-white/15 text-purple-200 active:scale-90 transition">
                         <i data-lucide="images" class="w-6 h-6"></i>
                     </button>
-                    <button type="button" onclick="openApp('settings')" class="p-2 rounded-2xl bg-white/10 text-slate-200 active:scale-90 transition">
+                    <button type="button" onclick="openApp('settings')" class="p-2 rounded-2xl bg-white/15 text-white active:scale-90 transition">
                         <i data-lucide="settings" class="w-6 h-6"></i>
                     </button>
                 </div>
@@ -705,23 +749,47 @@
                 <div id="todo-list" class="flex-1 overflow-y-auto space-y-2"></div>
             </section>
 
-            <!-- 19. AYARLAR -->
-            <section id="settings-screen" class="screen screen-hidden flex flex-col p-5 bg-[#090812]">
-                <div class="flex items-center justify-between mb-4">
+            <!-- 19. AŞK (ESKİ DOSYA) UYGULAMASI -->
+            <section id="legacy-screen" class="screen screen-hidden flex flex-col p-4 bg-[#090812]">
+                <div class="flex items-center justify-between mb-2.5 shrink-0">
+                    <button type="button" onclick="goHome()" class="p-1.5 rounded-full glass text-fuchsia-200 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span id="legacy-file-label" class="text-xs font-semibold uppercase tracking-wider text-fuchsia-200 truncate max-w-[180px]">Aşk</span>
+                    <button type="button" onclick="openLegacyInNewTab()" class="px-2.5 py-1 rounded-full glass text-[11px] text-sky-200 font-semibold active:scale-95 transition">
+                        Sekmede Aç
+            <!-- 20. AYARLAR (DUVAR KÂĞIDI SEÇİMİ DAHİL) -->
+            <section id="settings-screen" class="screen screen-hidden flex flex-col p-5 bg-black/35 backdrop-blur-md overflow-y-auto">
+                <div class="flex items-center justify-between mb-4 shrink-0">
                     <button type="button" onclick="goHome()" class="p-1.5 rounded-full glass text-white active:scale-90 transition">
                         <i data-lucide="chevron-left" class="w-5 h-5"></i>
                     </button>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Ayarlar</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-white">Ayarlar</span>
                     <div class="w-8"></div>
                 </div>
                 <div class="space-y-3">
+                    <div class="glass rounded-2xl p-4 space-y-2.5">
+                        <div class="text-xs font-bold text-white">Telefon Arka Planı</div>
+                        <p class="text-[11px] text-white/80 leading-relaxed">Kendi fotoğrafını seçip telefonun duvar kâğıdı yapabilirsin.</p>
+                        <div class="flex items-center gap-2 pt-1">
+                            <label for="wallpaper-input" class="flex-1 py-2.5 px-3 rounded-xl bg-white/20 hover:bg-white/25 border border-white/30 text-white text-xs font-semibold text-center cursor-pointer active:scale-95 transition">
+                                Fotoğraf Seç
+                            </label>
+                            <button type="button" onclick="resetWallpaper()" class="py-2.5 px-3 rounded-xl glass text-white/90 text-xs font-semibold active:scale-95 transition">
+                                Varsayılan
+                            </button>
+                        </div>
+                        <input id="wallpaper-input" type="file" accept="image/*" class="hidden" onchange="handleWallpaperUpload(event)">
+                        <p id="wallpaper-status" class="text-[11px] text-emerald-200 h-4"></p>
+                    </div>
+
                     <button type="button" onclick="fireConfetti()" class="w-full glass rounded-2xl p-4 text-left flex items-center justify-between active:scale-95 transition">
                         <span class="text-xs font-bold text-white">Konfeti Patlat</span>
-                        <i data-lucide="sparkles" class="w-4 h-4 text-pink-300"></i>
+                        <i data-lucide="sparkles" class="w-4 h-4 text-rose-200"></i>
                     </button>
                     <button type="button" onclick="showScreen('lock-screen')" class="w-full glass rounded-2xl p-4 text-left flex items-center justify-between active:scale-95 transition">
                         <span class="text-xs font-bold text-white">Ekranı Kilitle</span>
-                        <i data-lucide="lock" class="w-4 h-4 text-purple-300"></i>
+                        <i data-lucide="lock" class="w-4 h-4 text-purple-200"></i>
                     </button>
                 </div>
             </section>
@@ -776,7 +844,7 @@
             'album-screen', 'calendar-screen', 'weather-screen', 'timer-screen',
             'food-screen', 'netflix-screen', 'games-screen', 'mlbb-screen',
             'clock-screen', 'notes-screen', 'calc-screen', 'cable-screen',
-            'contacts-screen', 'todo-screen', 'settings-screen'
+            'contacts-screen', 'todo-screen', 'legacy-screen', 'settings-screen'
         ];
 
         function showScreen(id) {
@@ -801,6 +869,79 @@
 
         function goHome() {
             showScreen('home-screen');
+            updateHomeDots();
+        }
+
+        // 2 Sekmeli Ana Ekran Kaydırma & Göstergeler
+        let activeHomePage = 0;
+        function updateHomeDots() {
+            const d0 = document.getElementById('page-dot-0');
+            const d1 = document.getElementById('page-dot-1');
+            if (!d0 || !d1) return;
+            if (activeHomePage === 0) {
+                d0.className = 'w-5 h-2 rounded-full bg-white transition-all duration-300 shadow';
+                d1.className = 'w-2 h-2 rounded-full bg-white/40 transition-all duration-300';
+            } else {
+                d0.className = 'w-2 h-2 rounded-full bg-white/40 transition-all duration-300';
+                d1.className = 'w-5 h-2 rounded-full bg-white transition-all duration-300 shadow';
+            }
+        }
+        function scrollHomePage(index) {
+            const container = document.getElementById('home-pages');
+            if (!container) return;
+            container.scrollTo({ left: index * container.clientWidth, behavior: 'smooth' });
+            activeHomePage = index;
+            updateHomeDots();
+        }
+        function handleHomeScroll() {
+            const container = document.getElementById('home-pages');
+            if (!container || !container.clientWidth) return;
+            const idx = Math.round(container.scrollLeft / container.clientWidth);
+            if (idx !== activeHomePage) {
+                activeHomePage = idx;
+                updateHomeDots();
+            }
+        }
+        updateHomeDots();
+
+        // Özel Duvar Kâğıdı Yükleme
+        const DEFAULT_WALLPAPER = 'url("./arkaplan.jpg"), url("./arkaplan.png"), url("./arkaplan.jpeg"), linear-gradient(155deg, rgba(168, 139, 196, 0.52), rgba(214, 166, 185, 0.48), rgba(143, 173, 209, 0.55))';
+        function applyWallpaperStyle(val) {
+            const wp = document.getElementById('phone-wallpaper');
+            if (!wp) return;
+            if (!val || val === 'default') {
+                wp.style.backgroundImage = DEFAULT_WALLPAPER;
+            } else {
+                wp.style.backgroundImage = `url("${val}")`;
+            }
+        }
+        try {
+            const savedWp = localStorage.getItem('busra_phone_wallpaper');
+            if (savedWp) applyWallpaperStyle(savedWp);
+        } catch {}
+
+        function handleWallpaperUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dataUrl = String(reader.result || '');
+                if (!dataUrl) return;
+                applyWallpaperStyle(dataUrl);
+                document.getElementById('wallpaper-status').textContent = 'Arka plan güncellendi.';
+                try {
+                    localStorage.setItem('busra_phone_wallpaper', dataUrl);
+                } catch {
+                    document.getElementById('wallpaper-status').textContent = 'Arka plan bu oturum için uygulandı.';
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetWallpaper() {
+            applyWallpaperStyle('default');
+            document.getElementById('wallpaper-status').textContent = 'Varsayılan arka plana dönüldü.';
+            try { localStorage.removeItem('busra_phone_wallpaper'); } catch {}
         }
 
         function openApp(name) {
@@ -821,6 +962,7 @@
                 cable: 'cable-screen',
                 contacts: 'contacts-screen',
                 todo: 'todo-screen',
+                legacy: 'legacy-screen',
                 settings: 'settings-screen'
             };
             if (name === 'messages') {
@@ -830,6 +972,7 @@
             if (name === 'weather') fetchMersinWeather();
             if (name === 'calendar') renderCalendar();
             if (name === 'games') startLaserGame();
+            if (name === 'legacy') loadLegacyFrame();
             showScreen(routes[name] || 'home-screen');
         }
 
@@ -1444,6 +1587,51 @@
             inp.value = '';
             try { localStorage.setItem('busra_phone_todos', JSON.stringify(todos)); } catch {}
             renderTodos();
+        }
+
+        // Eski GitHub Dosyası Uygulaması
+        const DEFAULT_LEGACY_FILE = 'https://busraaraba.github.io/busramuhammeteas-k/';
+        let legacyFilePath = DEFAULT_LEGACY_FILE;
+
+        try {
+            const savedLegacy = localStorage.getItem('busra_phone_legacy_path');
+            if (savedLegacy) legacyFilePath = savedLegacy;
+        } catch {}
+
+        function normalizeLegacyPath(raw) {
+            const trimmed = (raw || '').trim();
+            if (!trimmed) return DEFAULT_LEGACY_FILE;
+            if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith('./') || trimmed.startsWith('/')) {
+                return trimmed;
+            }
+            return `./${trimmed}`;
+        }
+
+        function loadLegacyFrame() {
+            const input = document.getElementById('legacy-path-input');
+            const label = document.getElementById('legacy-file-label');
+            const frame = document.getElementById('legacy-frame');
+            if (input) input.value = legacyFilePath;
+            if (label) label.textContent = 'Aşk';
+            if (frame && frame.getAttribute('src') !== legacyFilePath) {
+                frame.setAttribute('src', legacyFilePath);
+            }
+        }
+
+        function applyLegacyPath() {
+            const input = document.getElementById('legacy-path-input');
+            if (!input) return;
+            legacyFilePath = normalizeLegacyPath(input.value);
+            try {
+                localStorage.setItem('busra_phone_legacy_path', legacyFilePath);
+            } catch {}
+            const frame = document.getElementById('legacy-frame');
+            if (frame) frame.setAttribute('src', '');
+            loadLegacyFrame();
+        }
+
+        function openLegacyInNewTab() {
+            window.open(legacyFilePath, '_blank', 'noopener,noreferrer');
         }
     </script>
 </body>
