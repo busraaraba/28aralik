@@ -658,7 +658,7 @@
                     <span class="text-xs font-semibold uppercase tracking-wider text-amber-200">Notlar</span>
                     <button type="button" onclick="saveNote()" class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-200 text-xs font-bold">Kaydet</button>
                 </div>
-                <textarea id="note-area" class="flex-1 glass rounded-2xl p-4 text-xs text-white leading-relaxed focus:outline-none resize-none" placeholder="Notlarını buraya yazabilirsin..."></textarea>
+                <textarea id="note-area" class="flex-1 glass rounded-2xl p-4 text-xs text-white leading-relaxed focus:outline-none resize-none" placeholder="Notlarını buraya yazabilirsin...">Sevgilim, birtanem. Nasıl başlayacağımı bilmiyorum söze. 1 yıl olacak neredeyse, hayatımı güzelleştirdiğin için sana çok teşekkür ederim. Düştüğümde, kalktığımda, ağladığımda, güldüğümde yanımda olmanı hiçbir zaman unutmayacağım. Her şey bize bir anı kalsın istiyorum. Bu site de o anılardan biri olacak kalbim. Seni çok üzdüm çok kez hayal kırıklığına uğrattım, biliyorum. Her defasında affedip benimle bu yolda yürüdüğün için sana sonsuz kez teşekkür ederim. Bugün belki yanında değilim ama her zaman kalbinde olacağımı biliyorum. Seni çok seviyorum sevdiğim. İyi ki doğdun, iyi ki varsın. Hayatın boyu mutlu olman dileğiyle. ♥</textarea>
                 <p id="note-status" class="text-[11px] text-emerald-300 mt-2 h-4"></p>
             </section>
 
@@ -1485,11 +1485,18 @@
         renderXOX();
 
         // Notlar
+        const DEFAULT_NOTE = `Sevgilim, birtanem. Nasıl başlayacağımı bilmiyorum söze. 1 yıl olacak neredeyse, hayatımı güzelleştirdiğin için sana çok teşekkür ederim. Düştüğümde, kalktığımda, ağladığımda, güldüğümde yanımda olmanı hiçbir zaman unutmayacağım. Her şey bize bir anı kalsın istiyorum. Bu site de o anılardan biri olacak kalbim. Seni çok üzdüm çok kez hayal kırıklığına uğrattım, biliyorum. Her defasında affedip benimle bu yolda yürüdüğün için sana sonsuz kez teşekkür ederim. Bugün belki yanında değilim ama her zaman kalbinde olacağımı biliyorum. Seni çok seviyorum sevdiğim. İyi ki doğdun, iyi ki varsın. Hayatın boyu mutlu olman dileğiyle. ♥`;
         const noteArea = document.getElementById('note-area');
         try {
             const saved = localStorage.getItem('busra_phone_note');
-            if (saved) noteArea.value = saved;
-        } catch {}
+            if (saved && saved.trim().length > 0) {
+                noteArea.value = saved;
+            } else {
+                noteArea.value = DEFAULT_NOTE;
+            }
+        } catch {
+            noteArea.value = DEFAULT_NOTE;
+        }
         function saveNote() {
             try {
                 localStorage.setItem('busra_phone_note', noteArea.value);
