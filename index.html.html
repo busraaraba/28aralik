@@ -1,0 +1,663 @@
+<!-- ... existing code ... -->
+                    <!-- Doğum Günü -->
+                    <button onclick="openApp('birthday')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-16 h-16 rounded-[1.2rem] bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center shadow-[0_8px_20px_rgba(244,63,94,0.35)]">
+                            <i data-lucide="gift" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95 drop-shadow">Doğum Günü</span>
+                    </button>
+
+                    <!-- Takvim -->
+                    <button onclick="openApp('calendar')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-16 h-16 rounded-[1.2rem] bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center shadow-[0_8px_20px_rgba(239,68,68,0.35)] flex-col leading-none">
+                            <span class="text-[9px] font-bold text-white/90 uppercase">ARA</span>
+                            <span class="text-2xl font-extrabold text-white">28</span>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95 drop-shadow">Takvim</span>
+                    </button>
+
+                    <!-- Hava Durumu (Mersin) -->
+                    <button onclick="openApp('weather')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-16 h-16 rounded-[1.2rem] bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-[0_8px_20px_rgba(6,182,212,0.35)]">
+                            <i data-lucide="cloud-sun" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95 drop-shadow">Hava</span>
+                    </button>
+
+                    <!-- Kronometre / Geri Sayım -->
+                    <button onclick="openApp('timer')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-16 h-16 rounded-[1.2rem] bg-gradient-to-br from-slate-600 to-slate-800 flex items-center justify-center shadow-[0_8px_20px_rgba(100,116,139,0.35)] border border-white/15">
+                            <i data-lucide="timer" class="w-8 h-8 text-pink-300"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95 drop-shadow">Sayaç</span>
+                    </button>
+
+                    <!-- Yemek (Makarna / Pizza) -->
+                    <button onclick="openApp('food')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-16 h-16 rounded-[1.2rem] bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center shadow-[0_8px_20px_rgba(249,115,22,0.35)]">
+                            <i data-lucide="utensils" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95 drop-shadow">Yemek</span>
+                    </button>
+
+                    <!-- Netflix Top 10 -->
+                    <button onclick="openApp('netflix')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-16 h-16 rounded-[1.2rem] bg-[#0b0b0d] border border-red-600/50 flex items-center justify-center shadow-[0_8px_20px_rgba(220,38,38,0.35)]">
+                            <span class="text-3xl font-black text-red-600 tracking-tighter">N</span>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95 drop-shadow">Netflix</span>
+                    </button>
+
+                    <!-- Oyunlar -->
+                    <button onclick="openApp('games')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-16 h-16 rounded-[1.2rem] bg-gradient-to-br from-violet-500 to-purple-700 flex items-center justify-center shadow-[0_8px_20px_rgba(139,92,246,0.35)]">
+                            <i data-lucide="gamepad-2" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95 drop-shadow">Oyunlar</span>
+                    </button>
+
+                    <!-- Mobile Legends (Şaka Uygulaması) -->
+                    <button onclick="openApp('mlbb')" class="ios-icon flex flex-col items-center gap-1.5">
+                        <div class="w-16 h-16 rounded-[1.2rem] bg-gradient-to-br from-amber-600 via-yellow-500 to-orange-700 flex items-center justify-center shadow-[0_8px_20px_rgba(217,119,6,0.35)] border border-yellow-200/30">
+                            <i data-lucide="swords" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <span class="text-[11px] font-medium text-white/95 drop-shadow">MLBB</span>
+                    </button>
+                </div>
+
+                <!-- Alt Dock -->
+<!-- ... existing code ... -->
+            <!-- ================================= -->
+            <!-- APP 2: MÜZİK (SUNO AI)            -->
+            <!-- ================================= -->
+            <section id="music-screen" class="app-screen app-hidden flex flex-col justify-between p-5 bg-[#0c0818]/95">
+                <div class="flex items-center justify-between">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-sky-200 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold text-sky-300 uppercase tracking-wider">Özel Şarkı</span>
+                    <div class="w-8"></div>
+                </div>
+
+                <div class="flex flex-col items-center my-2">
+                    <div class="relative w-36 h-36 flex items-center justify-center mb-3">
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-purple-600/30 via-pink-500/30 to-sky-500/30 blur-xl"></div>
+                        <div id="vinyl" class="w-32 h-32 rounded-full bg-[#0b0b16] border border-white/15 vinyl vinyl-paused flex items-center justify-center shadow-2xl">
+                            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-purple-500 via-pink-500 to-sky-500 flex items-center justify-center">
+                                <div class="w-3 h-3 rounded-full bg-[#0b0b16]"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="eq" class="flex items-end gap-1 h-8 mb-2">
+                        <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                        <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                    </div>
+
+                    <h2 id="music-title" class="text-base font-bold text-white">28 Aralık (Konya'dan Mersin'e)</h2>
+                    <p id="music-artist" class="text-xs text-purple-300">Büşra • Muhammet'e Özel</p>
+                </div>
+
+                <!-- Şarkı Sözleri Kutusu -->
+                <div id="lyrics-box" class="glass rounded-2xl p-3 mb-2 max-h-28 overflow-y-auto text-center border border-white/10">
+                    <p id="lyrics-active" class="text-xs font-semibold text-pink-200 leading-relaxed">
+                        Kablolarla ördüğün her yol bana çıkar,<br>
+                        Mersin'den Konya'ya kalbim ışık yakar.
+                    </p>
+                    <p id="lyrics-verse" class="text-[11px] text-slate-300/90 mt-2 leading-relaxed whitespace-pre-line">
+                        Oyunu bıraktık, gerçek dünyayı seçtik,
+                        On yedi Ocak'tan bu yana el ele geçtik.
+                        Komik gülüşünle her günüm bayram,
+                        İyi ki doğdun Muhammet, her şeyim, dünyam.
+                    </p>
+                </div>
+
+                <div class="glass rounded-3xl p-4 space-y-3">
+                    <div>
+                        <input id="music-seek" type="range" min="0" max="100" value="0" class="w-full">
+                        <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                            <span id="music-cur">0:00</span>
+                            <span id="music-dur">0:42</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center gap-6">
+                        <button onclick="restartMusic()" class="p-2 text-slate-300 hover:text-white active:scale-90 transition">
+                            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="toggleMusic()" class="w-14 h-14 rounded-full bg-gradient-to-r from-purple-600 via-pink-600 to-sky-500 text-white flex items-center justify-center shadow-[0_0_25px_rgba(236,72,153,0.45)] active:scale-95 transition">
+                            <i id="music-play-icon" data-lucide="play" class="w-6 h-6 ml-0.5"></i>
+                        </button>
+                        <label for="mp3-input" class="p-2 text-sky-300 hover:text-sky-200 cursor-pointer active:scale-90 transition" title="Kendi MP3 dosyanı da yükleyebilirsin">
+                            <i data-lucide="upload" class="w-5 h-5"></i>
+                        </label>
+                        <input id="mp3-input" type="file" accept="audio/*" class="hidden" onchange="handleAudioFile(event)">
+                    </div>
+                    <p id="music-note" class="text-[10px] text-center text-slate-400">
+                        Özel doğum günü bestesi hazır. Oynat'a basıp dinleyebilir veya istersen kendi MP3'ünü yükleyebilirsin.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ================================= -->
+            <!-- APP 7: HAVA DURUMU (MERSİN)       -->
+            <!-- ================================= -->
+            <section id="weather-screen" class="app-screen app-hidden flex flex-col bg-gradient-to-b from-sky-900/90 via-[#0e172a] to-[#0a0814] p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-sky-200 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold text-sky-200 uppercase tracking-wider">Anlık Hava Durumu</span>
+                    <div class="w-8"></div>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-center text-center">
+                    <p class="text-sm font-medium text-sky-200/90">Mersin, Türkiye</p>
+                    <h2 id="weather-temp" class="text-6xl font-extrabold text-white mt-2 tracking-tight">--°</h2>
+                    <p id="weather-desc" class="text-sm text-sky-100 mt-2">Yükleniyor...</p>
+                    <div class="grid grid-cols-2 gap-3 w-full mt-8">
+                        <div class="glass rounded-2xl p-3 text-center">
+                            <p class="text-[10px] text-slate-300 uppercase">Rüzgar</p>
+                            <p id="weather-wind" class="text-sm font-bold text-white mt-0.5">-- km/s</p>
+                        </div>
+                        <div class="glass rounded-2xl p-3 text-center">
+                            <p class="text-[10px] text-slate-300 uppercase">Not</p>
+                            <p class="text-xs font-semibold text-pink-200 mt-0.5">Sıkı giyin aşkım</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================= -->
+            <!-- APP 8: KRONOMETRE / GERİ SAYIM    -->
+            <!-- ================================= -->
+            <section id="timer-screen" class="app-screen app-hidden flex flex-col bg-[#0a0814]/95 p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-pink-200 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold text-pink-200 uppercase tracking-wider">Doğum Günü Sayacı</span>
+                    <div class="w-8"></div>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-center text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-pink-500/20 border border-pink-400/30 flex items-center justify-center mb-4">
+                        <i data-lucide="timer" class="w-8 h-8 text-pink-300"></i>
+                    </div>
+                    <h2 id="countdown-title" class="text-lg font-bold text-white mb-2">28 Aralık'a Kalan Süre</h2>
+                    <div class="grid grid-cols-4 gap-2 w-full mt-4">
+                        <div class="glass rounded-2xl p-3">
+                            <div id="cd-days" class="text-2xl font-extrabold text-white">00</div>
+                            <div class="text-[10px] text-slate-400">Gün</div>
+                        </div>
+                        <div class="glass rounded-2xl p-3">
+                            <div id="cd-hours" class="text-2xl font-extrabold text-white">00</div>
+                            <div class="text-[10px] text-slate-400">Saat</div>
+                        </div>
+                        <div class="glass rounded-2xl p-3">
+                            <div id="cd-mins" class="text-2xl font-extrabold text-white">00</div>
+                            <div class="text-[10px] text-slate-400">Dk</div>
+                        </div>
+                        <div class="glass rounded-2xl p-3">
+                            <div id="cd-secs" class="text-2xl font-extrabold text-pink-300">00</div>
+                            <div class="text-[10px] text-slate-400">Sn</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================= -->
+            <!-- APP 9: YEMEK SEÇİMİ (MAKARNA/PİZZA) -->
+            <!-- ================================= -->
+            <section id="food-screen" class="app-screen app-hidden flex flex-col bg-[#0b0914]/95 p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-orange-300 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold text-orange-200 uppercase tracking-wider">Yemek Programı</span>
+                    <div class="w-8"></div>
+                </div>
+                <div class="flex-1 flex flex-col justify-center space-y-4">
+                    <div class="text-center mb-2">
+                        <h2 class="text-xl font-bold text-white">İkisinden birini seç</h2>
+                        <p class="text-xs text-slate-300 mt-1">Başka bir gün ben sana onu söyleyeceğim, söz.</p>
+                    </div>
+                    <button onclick="chooseFood('Makarna')" class="glass rounded-3xl p-5 border border-orange-400/30 flex items-center justify-between active:scale-95 transition hover:bg-white/10">
+                        <div class="text-left">
+                            <h3 class="text-lg font-bold text-white">Makarna</h3>
+                            <p class="text-xs text-slate-300">Soslu, sıcak ve efsane</p>
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-orange-500/20 text-orange-200">Seç</span>
+                    </button>
+                    <button onclick="chooseFood('Pizza')" class="glass rounded-3xl p-5 border border-red-400/30 flex items-center justify-between active:scale-95 transition hover:bg-white/10">
+                        <div class="text-left">
+                            <h3 class="text-lg font-bold text-white">Pizza</h3>
+                            <p class="text-xs text-slate-300">Bol malzemeli, çıtır</p>
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-red-500/20 text-red-200">Seç</span>
+                    </button>
+                    <div id="food-result" class="hidden glass rounded-2xl p-4 border border-emerald-400/35 text-center text-xs text-emerald-200 leading-relaxed"></div>
+                </div>
+            </section>
+
+            <!-- ================================= -->
+            <!-- APP 10: NETFLIX TOP 10            -->
+            <!-- ================================= -->
+            <section id="netflix-screen" class="app-screen app-hidden flex flex-col bg-[#0b0b0d]">
+                <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-2">
+                        <button onclick="goHome()" class="p-1.5 rounded-full hover:bg-white/10 text-red-500 active:scale-90 transition">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <h2 class="text-base font-extrabold text-red-600 tracking-wide">NETFLIX <span class="text-white font-semibold text-xs ml-1">Top 10</span></h2>
+                    </div>
+                </div>
+                <div class="flex-1 overflow-y-auto p-4 space-y-2.5" id="netflix-list"></div>
+            </section>
+
+            <!-- ================================= -->
+            <!-- APP 11: MOBILE LEGENDS (ŞAKA)     -->
+            <!-- ================================= -->
+            <section id="mlbb-screen" class="app-screen app-hidden flex flex-col bg-[#0c0910] p-6">
+                <div class="flex items-center justify-between">
+                    <button onclick="goHome()" class="p-1.5 rounded-full glass text-amber-300 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold text-amber-300 uppercase">Mobile Legends</span>
+                    <div class="w-8"></div>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-center text-center">
+                    <div class="w-20 h-20 rounded-3xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center mb-5">
+                        <i data-lucide="shield-off" class="w-10 h-10 text-amber-400"></i>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-white mb-2">Erişim Engellendi</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed max-w-[270px]">
+                        Artık bıraktık, giremeyiz! İlişkimiz için ortak karar alındı. Hadi çık da başka uygulamalara bak, maç falan yok.
+                    </p>
+                    <button onclick="goHome()" class="mt-6 px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-bold active:scale-95 transition">
+                        Tamam, Çıkıyorum
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================================= -->
+            <!-- APP 12: OYUNLAR (3 MİNİ OYUN)     -->
+            <!-- ================================= -->
+            <section id="games-screen" class="app-screen app-hidden flex flex-col bg-[#0a0814]/95">
+                <div class="px-5 py-3.5 glass-dark border-b border-white/10 flex items-center gap-2 shrink-0">
+                    <button onclick="goHome()" class="p-1.5 rounded-full hover:bg-white/10 text-violet-300 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <h2 class="text-base font-bold text-white">Oyun Merkezi</h2>
+                </div>
+                <div class="flex-1 overflow-y-auto p-4 space-y-3">
+                    <!-- Oyun 1: Refleks Testi -->
+                    <div class="glass rounded-2xl p-4 border border-violet-400/25">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-sm font-bold text-white">1. Refleks Testi</h3>
+                            <span id="reflex-best" class="text-[11px] text-violet-300">En iyi: -</span>
+                        </div>
+                        <button id="reflex-box" onclick="handleReflexClick()" class="w-full py-6 rounded-xl bg-slate-800 text-white text-xs font-bold transition">
+                            Başlatmak için dokun
+                        </button>
+                    </div>
+
+                    <!-- Oyun 2: XOX (Tic-Tac-Toe) -->
+                    <div class="glass rounded-2xl p-4 border border-pink-400/25">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-sm font-bold text-white">2. XOX (Sen vs Telefon)</h3>
+                            <button onclick="resetXOX()" class="text-[11px] text-pink-300 underline">Sıfırla</button>
+                        </div>
+                        <div id="xox-board" class="grid grid-cols-3 gap-2"></div>
+                        <p id="xox-status" class="text-[11px] text-center text-slate-300 mt-2">Sıra sende (X)</p>
+                    </div>
+
+                    <!-- Oyun 3: Sayı Tahmin -->
+                    <div class="glass rounded-2xl p-4 border border-sky-400/25">
+                        <h3 class="text-sm font-bold text-white mb-2">3. 1-50 Sayı Tahmini</h3>
+                        <div class="flex gap-2">
+                            <input id="guess-input" type="number" min="1" max="50" placeholder="Sayı yaz..." class="flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+                            <button onclick="checkGuess()" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Dene</button>
+                        </div>
+                        <p id="guess-status" class="text-[11px] text-sky-200 mt-2">Aklımdan 1 ile 50 arasında bir sayı tuttum.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+<!-- ... existing code ... -->
+        let currentApp = 'lock';
+
+        const screenIds = ['lock-screen', 'home-screen', 'messages-screen', 'music-screen', 'gallery-screen', 'notes-screen', 'birthday-screen', 'calendar-screen', 'weather-screen', 'timer-screen', 'food-screen', 'netflix-screen', 'mlbb-screen', 'games-screen'];
+
+        function showScreen(id) {
+<!-- ... existing code ... -->
+        function openApp(name) {
+            const map = {
+                messages: 'messages-screen',
+                music: 'music-screen',
+                gallery: 'gallery-screen',
+                notes: 'notes-screen',
+                birthday: 'birthday-screen',
+                calendar: 'calendar-screen',
+                weather: 'weather-screen',
+                timer: 'timer-screen',
+                food: 'food-screen',
+                netflix: 'netflix-screen',
+                mlbb: 'mlbb-screen',
+                games: 'games-screen'
+            };
+            if (name === 'messages') {
+                const badge = document.getElementById('msg-badge');
+                if (badge) badge.classList.add('hidden');
+            }
+            if (name === 'weather') {
+                loadMersinWeather();
+            }
+            showScreen(map[name] || 'home-screen');
+        }
+<!-- ... existing code ... -->
+        const initialGreeting = "İyi ki doğdun Muhammet. Telefonumu açtığına göre her yere bakabilirsin. Bana istediğini yaz, buradayım.";
+<!-- ... existing code ... -->
+        const fallbackReplies = [
+            "Seni çok seviyorum, iyi ki doğdun. Her şeyim, dünyam benim.",
+            "Mersin'de kablolarla uğraştığın gibi kalbimizi de Konya'dan Mersin'e bağladın.",
+            "Oyunu birlikte bıraktığımız için hiç pişman değilim, en güzel zamanım zaten seninle geçen bu 1 yıl.",
+            "Müzik uygulamasındaki sana özel şarkıyı dinlemeyi unutma tamam mı?"
+        ];
+
+        async function askBusraAI(userText) {
+            chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+            const systemPrompt = "Sen Büşra'sın (Konya'da yaşıyorsun). Erkek arkadaşın Muhammet'e (Mersin'de yaşıyor, 28 Aralık 2026 bugün doğum günü) sürpriz olarak bu kayıp telefonu hazırladın. Neredeyse 1 yıldır berabersiniz (17 Ocak 2026'da başladınız). Muhammet kablolarla ilgili bir işte çalışıyor; komik, eğlenceli ve tatlı biri ('her şeyim, dünyam'). Mobile Legends oyununda tanıştınız ama ilişkinize zarar veriyor diye ikiniz de oyunu birlikte bıraktınız. Çok samimi, doğal, şakacı ve sevgi dolu bir Türkçe mesajlaşma diliyle kısa (1-3 cümle) cevaplar ver. Kesinlikle HİÇ emoji kullanma. Yapay zeka olduğunu asla söyleme.";
+
+            const apiKey = "";
+<!-- ... existing code ... -->
+        function unlockSecretNote() {
+            const val = document.getElementById('secret-pin-input').value.trim();
+            const err = document.getElementById('secret-pin-error');
+            if (val === '1701') {
+                err.classList.add('hidden');
+                document.getElementById('secret-note-locked').classList.add('hidden');
+                document.getElementById('secret-note-unlocked').classList.remove('hidden');
+                document.getElementById('lock-note-icon').setAttribute('data-lucide', 'unlock');
+                lucide.createIcons();
+                triggerConfetti();
+            } else {
+                err.classList.remove('hidden');
+            }
+        }
+
+        // ==============================
+        // MÜZİK ÇALAR (ÖZEL BESTE + MP3)
+        // ==============================
+        const audioEl = document.getElementById('bg-audio');
+        const musicSeek = document.getElementById('music-seek');
+        let isMusicPlaying = false;
+        let usingCustomAudio = false;
+
+        // Web Audio API ile Muhammet'e özel romantik & ritmik melodi motoru
+        let synthCtx = null;
+        let synthTimer = null;
+        let synthStep = 0;
+        let synthElapsed = 0;
+        const synthDuration = 42; // 0:42 döngü süresi
+
+        const melodyNotes = [
+            // (freq, beatDuration) - C majör / A minör / F majör / G majör sıcak progresyon
+            [523.25, 0.5], [659.25, 0.5], [783.99, 0.5], [659.25, 0.5],
+            [587.33, 0.5], [698.46, 0.5], [880.00, 0.5], [698.46, 0.5],
+            [440.00, 0.5], [523.25, 0.5], [659.25, 0.5], [783.99, 0.5],
+            [392.00, 0.5], [493.88, 0.5], [587.33, 0.5], [783.99, 0.5]
+        ];
+
+        const bassFreqs = [130.81, 146.83, 110.00, 98.00];
+
+        const lyricLines = [
+            "Kablolarla ördüğün her yol bana çıkar,",
+            "Mersin'den Konya'ya kalbim ışık yakar.",
+            "Oyunu bıraktık, gerçek dünyayı seçtik,",
+            "On yedi Ocak'tan bu yana el ele geçtik.",
+            "Komik gülüşünle her günüm bayram,",
+            "İyi ki doğdun Muhammet, her şeyim, dünyam."
+        ];
+
+        function playSynthTone(freq, duration, type = 'triangle', gainPeak = 0.08) {
+            if (!synthCtx) return;
+            const now = synthCtx.currentTime;
+            const osc = synthCtx.createOscillator();
+            const gain = synthCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(synthCtx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+        }
+
+        function updateMusicUI(playing) {
+            isMusicPlaying = playing;
+            document.getElementById('music-play-icon').setAttribute('data-lucide', playing ? 'pause' : 'play');
+            document.getElementById('vinyl').classList.toggle('vinyl-paused', !playing);
+            document.getElementById('eq').classList.toggle('playing', playing);
+            lucide.createIcons();
+        }
+
+        function startSynthLoop() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            if (!synthCtx) {
+                synthCtx = new AudioContextClass();
+            }
+            if (synthCtx.state === 'suspended') {
+                synthCtx.resume();
+            }
+
+            clearInterval(synthTimer);
+            const activeLyricEl = document.getElementById('lyrics-active');
+            const curEl = document.getElementById('music-cur');
+            const durEl = document.getElementById('music-dur');
+            durEl.textContent = `0:${synthDuration}`;
+
+            synthTimer = setInterval(() => {
+                if (!isMusicPlaying || usingCustomAudio) return;
+
+                const [freq, dur] = melodyNotes[synthStep % melodyNotes.length];
+                playSynthTone(freq, dur * 0.9, 'triangle', 0.075);
+
+                if (synthStep % 4 === 0) {
+                    const chordIdx = Math.floor(synthStep / 4) % bassFreqs.length;
+                    playSynthTone(bassFreqs[chordIdx], 1.85, 'sine', 0.09);
+                }
+
+                // Hafif ritim vuruşu
+                if (synthStep % 2 === 0) {
+                    playSynthTone(110, 0.08, 'sine', 0.06);
+                }
+
+                synthStep++;
+                synthElapsed = (synthElapsed + 0.45) % synthDuration;
+
+                const pct = (synthElapsed / synthDuration) * 100;
+                musicSeek.value = pct;
+                const secInt = Math.floor(synthElapsed);
+                curEl.textContent = `0:${String(secInt).padStart(2, '0')}`;
+
+                const lyricIdx = Math.floor((synthElapsed / synthDuration) * lyricLines.length) % lyricLines.length;
+                activeLyricEl.textContent = lyricLines[lyricIdx];
+            }, 450);
+        }
+
+        function toggleMusic() {
+            if (usingCustomAudio) {
+                if (audioEl.paused) {
+                    audioEl.play().catch(() => {});
+                    updateMusicUI(true);
+                } else {
+                    audioEl.pause();
+                    updateMusicUI(false);
+                }
+                return;
+            }
+
+            const nextState = !isMusicPlaying;
+            updateMusicUI(nextState);
+            if (nextState) {
+                startSynthLoop();
+                document.getElementById('music-note').textContent = "Muhammet'e özel doğum günü bestesi çalıyor.";
+            } else {
+                clearInterval(synthTimer);
+                document.getElementById('music-note').textContent = "Duraklatıldı.";
+            }
+        }
+
+        function restartMusic() {
+            if (usingCustomAudio) {
+                audioEl.currentTime = 0;
+                audioEl.play().catch(() => {});
+                updateMusicUI(true);
+            } else {
+                synthStep = 0;
+                synthElapsed = 0;
+                musicSeek.value = 0;
+                document.getElementById('music-cur').textContent = "0:00";
+                updateMusicUI(true);
+                startSynthLoop();
+            }
+        }
+
+        function handleAudioFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            clearInterval(synthTimer);
+            usingCustomAudio = true;
+            audioEl.src = URL.createObjectURL(file);
+            document.getElementById('music-title').textContent = file.name.replace(/\.[^/.]+$/, '');
+            document.getElementById('music-note').textContent = `Yüklendi: ${file.name}`;
+            audioEl.play().then(() => updateMusicUI(true)).catch(() => {});
+        }
+
+        audioEl.addEventListener('timeupdate', () => {
+            if (!usingCustomAudio || !audioEl.duration) return;
+            musicSeek.value = (audioEl.currentTime / audioEl.duration) * 100;
+            const c = Math.floor(audioEl.currentTime);
+            const d = Math.floor(audioEl.duration);
+            document.getElementById('music-cur').textContent = `${Math.floor(c/60)}:${String(c%60).padStart(2,'0')}`;
+            document.getElementById('music-dur').textContent = `${Math.floor(d/60)}:${String(d%60).padStart(2,'0')}`;
+        });
+
+        audioEl.addEventListener('ended', () => updateMusicUI(false));
+
+        musicSeek.addEventListener('input', () => {
+            if (usingCustomAudio && audioEl.duration) {
+                audioEl.currentTime = (musicSeek.value / 100) * audioEl.duration;
+            } else if (!usingCustomAudio) {
+                synthElapsed = (musicSeek.value / 100) * synthDuration;
+                synthStep = Math.floor(synthElapsed / 0.45);
+            }
+        });
+
+        // ==============================
+        // OYUNLAR: REFLEKS, XOX, TAHMİN
+        // ==============================
+        let reflexState = 'idle';
+        let reflexStart = 0;
+        let reflexTimeout = null;
+        let reflexBest = null;
+
+        function handleReflexClick() {
+            const box = document.getElementById('reflex-box');
+            if (reflexState === 'idle') {
+                reflexState = 'waiting';
+                box.className = 'w-full py-6 rounded-xl bg-rose-600 text-white text-xs font-bold transition';
+                box.textContent = 'Yeşil olunca hemen bas!';
+                reflexTimeout = setTimeout(() => {
+                    reflexState = 'ready';
+                    reflexStart = Date.now();
+                    box.className = 'w-full py-6 rounded-xl bg-emerald-500 text-white text-xs font-bold transition';
+                    box.textContent = 'ŞİMDİ BAS!';
+                }, 1200 + Math.random() * 2000);
+            } else if (reflexState === 'waiting') {
+                clearTimeout(reflexTimeout);
+                reflexState = 'idle';
+                box.className = 'w-full py-6 rounded-xl bg-slate-800 text-white text-xs font-bold transition';
+                box.textContent = 'Çok erken bastın! Tekrar dene';
+            } else if (reflexState === 'ready') {
+                const ms = Date.now() - reflexStart;
+                reflexState = 'idle';
+                if (reflexBest === null || ms < reflexBest) {
+                    reflexBest = ms;
+                    document.getElementById('reflex-best').textContent = `En iyi: ${ms} ms`;
+                }
+                box.className = 'w-full py-6 rounded-xl bg-slate-800 text-white text-xs font-bold transition';
+                box.textContent = `${ms} ms! Tekrar dene`;
+            }
+        }
+
+        let xoxCells = Array(9).fill('');
+        let xoxOver = false;
+        function renderXOX() {
+            const board = document.getElementById('xox-board');
+            board.innerHTML = '';
+            xoxCells.forEach((val, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'h-14 rounded-xl bg-white/10 border border-white/15 text-xl font-extrabold text-white active:scale-95 transition';
+                btn.textContent = val;
+                btn.onclick = () => playXOX(idx);
+                board.appendChild(btn);
+            });
+        }
+        function checkWinner(p) {
+            const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            return wins.some(w => w.every(i => xoxCells[i] === p));
+        }
+        function playXOX(idx) {
+            if (xoxOver || xoxCells[idx]) return;
+            xoxCells[idx] = 'X';
+            if (checkWinner('X')) {
+                document.getElementById('xox-status').textContent = 'Kazandın!';
+                xoxOver = true;
+                renderXOX();
+                return;
+            }
+            const empty = xoxCells.map((v, i) => v === '' ? i : -1).filter(i => i !== -1);
+            if (!empty.length) {
+                document.getElementById('xox-status').textContent = 'Berabere!';
+                xoxOver = true;
+                renderXOX();
+                return;
+            }
+            const bot = empty[Math.floor(Math.random() * empty.length)];
+            xoxCells[bot] = 'O';
+            if (checkWinner('O')) {
+                document.getElementById('xox-status').textContent = 'Telefon kazandı!';
+                xoxOver = true;
+            }
+            renderXOX();
+        }
+        function resetXOX() {
+            xoxCells = Array(9).fill('');
+            xoxOver = false;
+            document.getElementById('xox-status').textContent = 'Sıra sende (X)';
+            renderXOX();
+        }
+        renderXOX();
+
+        const targetNumber = Math.floor(Math.random() * 50) + 1;
+        function checkGuess() {
+            const val = parseInt(document.getElementById('guess-input').value, 10);
+            const st = document.getElementById('guess-status');
+            if (isNaN(val)) return;
+            if (val === targetNumber) {
+                st.textContent = `Bildin! Sayı ${targetNumber} idi.`;
+                triggerConfetti();
+            } else if (val < targetNumber) {
+                st.textContent = 'Daha büyük bir sayı söyle.';
+            } else {
+                st.textContent = 'Daha küçük bir sayı söyle.';
+            }
+        }
+    </script>
+</body>
+</html>
