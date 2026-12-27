@@ -313,13 +313,6 @@
                                 <span class="text-[11px] font-medium text-white drop-shadow">Hesap</span>
                             </button>
 
-                            <button type="button" onclick="openApp('cable')" class="ios-icon flex flex-col items-center gap-1.5">
-                                <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-cyan-300 to-sky-500 flex items-center justify-center shadow-md border border-white/25">
-                                    <i data-lucide="cable" class="w-7 h-7 text-white"></i>
-                                </div>
-                                <span class="text-[11px] font-medium text-white drop-shadow">Kablo</span>
-                            </button>
-
                             <button type="button" onclick="openApp('contacts')" class="ios-icon flex flex-col items-center gap-1.5">
                                 <div class="w-[56px] h-[56px] rounded-2xl bg-gradient-to-br from-teal-300 to-emerald-500 flex items-center justify-center shadow-md border border-white/25">
                                     <i data-lucide="users" class="w-7 h-7 text-white"></i>
@@ -436,7 +429,7 @@
                         <input id="mp3-input" type="file" accept="audio/*" class="hidden" onchange="handleAudioFile(event)">
                     </div>
                     <p id="music-note" class="text-[11px] text-center text-slate-300">
-                        Şarkı hazır: sarki.mpeg
+                        Şarkı hazır: sarki.mp3
                     </p>
                 </div>
             </section>
@@ -452,7 +445,8 @@
                         Ekle
                     </label>
                     <input id="album-upload" type="file" accept="image/*" multiple class="hidden" onchange="handleAlbumPhotos(event)">
-                </div>
+        <audio id="bg-audio" preload="auto" playsinline src="./sarki.mp3"></audio>
+    </div>
 
                 <div id="album-grid" class="grid grid-cols-2 gap-2.5 flex-1 content-start"></div>
                 <p id="album-caption" class="glass rounded-2xl p-3 mt-3 text-xs text-slate-200 leading-relaxed shrink-0">
@@ -675,22 +669,6 @@
                 <div id="calc-pad" class="grid grid-cols-4 gap-2"></div>
             </section>
 
-            <!-- 16. KABLO HATTI -->
-            <section id="cable-screen" class="screen screen-hidden flex flex-col p-5 bg-[#090812]">
-                <div class="flex items-center justify-between mb-4">
-                    <button type="button" onclick="goHome()" class="p-1.5 rounded-full glass text-cyan-200 active:scale-90 transition">
-                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
-                    </button>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-cyan-200">Kablo Hattı</span>
-                    <div class="w-8"></div>
-                </div>
-                <div class="flex-1 flex flex-col items-center justify-center text-center">
-                    <p class="text-xs text-slate-300 mb-4">Konya ve Mersin hattını tamamlamak için 3 düğmeye de dokun.</p>
-                    <div id="cable-btns" class="grid grid-cols-3 gap-2 w-full mb-4"></div>
-                    <p id="cable-msg" class="text-xs font-semibold text-cyan-200">Bağlı düğüm: 0 / 3</p>
-                </div>
-            </section>
-
             <!-- 17. KİŞİLER -->
             <section id="contacts-screen" class="screen screen-hidden flex flex-col p-5 bg-[#090812] overflow-y-auto">
                 <div class="flex items-center justify-between mb-3">
@@ -844,7 +822,7 @@
             'lock-screen', 'home-screen', 'messages-screen', 'music-screen',
             'album-screen', 'calendar-screen', 'weather-screen', 'timer-screen',
             'food-screen', 'netflix-screen', 'games-screen', 'mlbb-screen',
-            'clock-screen', 'notes-screen', 'calc-screen', 'cable-screen',
+            'clock-screen', 'notes-screen', 'calc-screen',
             'contacts-screen', 'todo-screen', 'legacy-screen', 'settings-screen'
         ];
 
@@ -960,7 +938,6 @@
                 clock: 'clock-screen',
                 notes: 'notes-screen',
                 calc: 'calc-screen',
-                cable: 'cable-screen',
                 contacts: 'contacts-screen',
                 todo: 'todo-screen',
                 legacy: 'legacy-screen',
@@ -1078,7 +1055,7 @@
             }, 350);
         }
 
-        // Müzik Çalar (Doğrudan sarki.mpeg)
+        // Müzik Çalar (Doğrudan sarki.mp3)
         const audio = document.getElementById('bg-audio');
         const musicSeek = document.getElementById('music-seek');
         const musicNote = document.getElementById('music-note');
@@ -1086,18 +1063,18 @@
         let userSelectedAudio = false;
 
         if (musicNote) {
-            musicNote.textContent = 'Şarkı hazır: sarki.mpeg';
+            musicNote.textContent = 'Şarkı hazır: sarki.mp3';
         }
 
         audio.addEventListener('loadedmetadata', () => {
             if (!userSelectedAudio && musicNote) {
-                musicNote.textContent = 'Hazır: sarki.mpeg';
+                musicNote.textContent = 'Hazır: sarki.mp3';
             }
         });
 
         audio.addEventListener('error', () => {
             if (musicNote) {
-                musicNote.textContent = 'Tarayıcı sarki.mpeg dosyasını yükleyemedi.';
+                musicNote.textContent = 'Tarayıcı sarki.mp3 dosyasını yükleyemedi.';
             }
         });
 
@@ -1116,7 +1093,7 @@
                     playPromise.then(() => {
                         syncMusicUI(true);
                         if (!userSelectedAudio && musicNote) {
-                            musicNote.textContent = 'Çalıyor: sarki.mpeg';
+                            musicNote.textContent = 'Çalıyor: sarki.mp3';
                         }
                     }).catch(() => {
                         if (musicNote) {
@@ -1535,25 +1512,6 @@
                 }
             };
             calcPad.appendChild(btn);
-        });
-
-        // Kablo Hattı
-        const cableState = [false, false, false];
-        const cableBtns = document.getElementById('cable-btns');
-        ['Konya', 'Hat', 'Mersin'].forEach((label, i) => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'py-3 rounded-xl glass text-xs font-bold text-white transition';
-            b.textContent = label;
-            b.onclick = () => {
-                cableState[i] = true;
-                b.classList.add('bg-cyan-500/30', 'border-cyan-400');
-                const count = cableState.filter(Boolean).length;
-                document.getElementById('cable-msg').textContent = count === 3
-                    ? 'Hat bağlandı: Konya <-> Mersin'
-                    : `Bağlı düğüm: ${count} / 3`;
-            };
-            cableBtns.appendChild(b);
         });
 
         // Listemiz
