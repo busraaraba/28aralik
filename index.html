@@ -441,6 +441,25 @@
                 </div>
             </section>
 
+            <!-- 5. ALBÜM (FOTOĞRAF GALERİSİ) -->
+            <section id="album-screen" class="screen screen-hidden flex flex-col p-5 bg-[#090812] overflow-y-auto">
+                <div class="flex items-center justify-between mb-3 shrink-0">
+                    <button type="button" onclick="goHome()" class="p-1.5 rounded-full glass text-purple-200 active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-purple-200">Albüm</span>
+                    <label for="album-upload" class="px-2.5 py-1 rounded-full glass text-[11px] text-pink-200 font-semibold cursor-pointer active:scale-95 transition">
+                        Ekle
+                    </label>
+                    <input id="album-upload" type="file" accept="image/*" multiple class="hidden" onchange="handleAlbumPhotos(event)">
+                </div>
+
+                <div id="album-grid" class="grid grid-cols-2 gap-2.5 flex-1 content-start"></div>
+                <p id="album-caption" class="glass rounded-2xl p-3 mt-3 text-xs text-slate-200 leading-relaxed shrink-0">
+                    Fotoğrafa tıkladığında büyük olarak açılır.
+                </p>
+            </section>
+
             <!-- 6. AYLIK TAKVİM -->
             <section id="calendar-screen" class="screen screen-hidden flex flex-col p-5 bg-[#090812] overflow-y-auto">
                 <div class="flex items-center justify-between mb-3 shrink-0">
@@ -727,7 +746,56 @@
                 <iframe id="legacy-frame" src="" class="flex-1 w-full rounded-2xl border border-white/15 bg-white"></iframe>
             </section>
 
+            <!-- 20. AYARLAR (DUVAR KÂĞIDI) -->
+            <section id="settings-screen" class="screen screen-hidden flex flex-col p-5 bg-[#090812] overflow-y-auto">
+                <div class="flex items-center justify-between mb-4 shrink-0">
+                    <button type="button" onclick="goHome()" class="p-1.5 rounded-full glass text-white active:scale-90 transition">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-200">Ayarlar</span>
+                    <div class="w-8"></div>
+                </div>
+                <div class="space-y-3">
+                    <div class="glass rounded-2xl p-4 space-y-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Telefon Arka Planı</h3>
+                            <p class="text-[11px] text-slate-300 mt-0.5">Kendi fotoğrafını seçip telefonun duvar kâğıdı yapabilirsin.</p>
+                        </div>
+                        <label for="wallpaper-upload" class="w-full py-2.5 rounded-xl bg-pink-500/30 border border-pink-400/40 text-white text-xs font-bold flex items-center justify-center cursor-pointer active:scale-95 transition">
+                            Fotoğraf Seç
+                        </label>
+                        <input id="wallpaper-upload" type="file" accept="image/*" class="hidden" onchange="handleWallpaperUpload(event)">
+                        <button type="button" onclick="resetWallpaper()" class="w-full py-2 rounded-xl glass text-xs text-slate-200 font-semibold active:scale-95 transition">
+                            Varsayılan Arka Plana Dön
+                        </button>
+                        <p id="wallpaper-status" class="text-[11px] text-emerald-300 text-center min-h-[16px]"></p>
+                    </div>
+                </div>
+            </section>
+
         </main>
+
+        <!-- Albüm Fotoğraf Büyütme (Lightbox) -->
+        <div id="photo-lightbox" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closePhotoLightbox()">
+            <div class="w-full max-w-[360px] glass-dark rounded-3xl p-4 border border-white/20 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span id="lightbox-tag" class="text-[11px] font-semibold text-pink-300"></span>
+                    <button type="button" onclick="closePhotoLightbox()" class="p-1.5 rounded-full glass text-white active:scale-90 transition">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="w-full max-h-[55dvh] rounded-2xl overflow-hidden bg-white/5 flex items-center justify-center">
+                    <img id="lightbox-img" src="" alt="" class="w-full h-full object-contain">
+                    <div id="lightbox-placeholder" class="hidden p-8 text-center text-xs text-slate-300">
+                        <p id="lightbox-placeholder-text"></p>
+                    </div>
+                </div>
+                <div>
+                    <h3 id="lightbox-title" class="text-sm font-bold text-white"></h3>
+                    <p id="lightbox-note" class="text-xs text-slate-300 mt-0.5"></p>
+                </div>
+            </div>
+        </div>
 
         <!-- Alt Sabit Bar -->
         <footer id="bottom-bar" class="hidden px-4 py-2 glass border-t border-white/10 flex items-center justify-between shrink-0 z-20">
@@ -1010,38 +1078,6 @@
             }, 350);
         }
 
-        // Müzik Çalar (sarki.mp3, sarki.mpeg, sarki.wav, sarki.ogg, sarki.m4a)
-        const audio = document.getElementById('bg-audio');
-        const musicSeek = document.getElementById('music-seek');
-        const musicNote = document.getElementById('music-note');
-        let musicPlaying = false;
-        const candidateSources = [
-            './sarki.mp3',
-            './sarki.mpeg',
-            './sarki.mpg',
-            './sarki.wav',
-            './sarki.ogg',
-            './sarki.m4a'
-        ];
-
-        function setAudioSource(srcUrl, labelText) {
-            audio.src = srcUrl;
-            audio.load();
-            if (musicNote) {
-        // Müzik Çalar (Doğrudan sarki.mp3 / sarki.mpeg)
-        const audio = document.getElementById('bg-audio');
-        const musicSeek = document.getElementById('music-seek');
-        const musicNote = document.getElementById('music-note');
-        let musicPlaying = false;
-        let userSelectedAudio = false;
-
-        if (musicNote) {
-            musicNote.textContent = 'Şarkı hazır: sarki.mp3 (veya sarki.mpeg)';
-        }
-
-        audio.addEventListener('loadedmetadata', () => {
-            if (!userSelectedAudio && musicNote) {
-                const name = (audio.currentSrc || 'sarki.mp3').split('/').pop();
         // Müzik Çalar (Doğrudan sarki.mpeg)
         const audio = document.getElementById('bg-audio');
         const musicSeek = document.getElementById('music-seek');
