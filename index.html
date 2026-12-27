@@ -1091,21 +1091,43 @@
             './sarki.m4a'
         ];
 
+        function setAudioSource(srcUrl, labelText) {
+            audio.src = srcUrl;
+            audio.load();
+            if (musicNote) {
+                musicNote.textContent = labelText;
+            }
+        }
+
         function probeRepoAudio(index = 0) {
             if (index >= candidateSources.length) {
-                musicNote.textContent = 'Hazır ses dosyası bulunamadı. Sağ alttan ses dosyanı seçebilirsin.';
+                if (musicNote) {
+                    musicNote.textContent = 'Hazır ses dosyası bulunamadı. Sağ alttan ses dosyanı seçebilirsin.';
+                }
                 return;
             }
+            const currentUrl = candidateSources[index];
+            const cleanName = currentUrl.replace('./', '');
             const testAudio = new Audio();
-            testAudio.src = candidateSources[index];
-            testAudio.addEventListener('canplaythrough', () => {
-                audio.src = candidateSources[index];
-                musicNote.textContent = `Ses dosyası hazır: ${candidateSources[index].replace('./', '')}`;
-            }, { once: true });
-            testAudio.addEventListener('error', () => {
+            let resolved = false;
+
+            const markReady = () => {
+                if (resolved) return;
+                resolved = true;
+                setAudioSource(currentUrl, `Ses dosyası hazır: ${cleanName}`);
+            };
+
+            const markFailed = () => {
+                if (resolved) return;
+                resolved = true;
                 probeRepoAudio(index + 1);
-            }, { once: true });
-            testAudio.load();
+            };
+
+            testAudio.preload = 'metadata';
+            testAudio.addEventListener('loadedmetadata', markReady, { once: true });
+            testAudio.addEventListener('canplay', markReady, { once: true });
+            testAudio.addEventListener('error', markFailed, { once: true });
+            testAudio.src = currentUrl;
         }
         probeRepoAudio();
 
@@ -1119,12 +1141,20 @@
 
         function toggleMusic() {
             if (!audio.src) {
-                document.getElementById('mp3-input').click();
-                return;
+                setAudioSource('./sarki.mp3', 'sarki.mp3 deneniyor...');
             }
             if (audio.paused) {
                 audio.play().then(() => syncMusicUI(true)).catch(() => {
-                    musicNote.textContent = 'Oynatma başlatılamadı, tekrar dene.';
+                    if (audio.getAttribute('src') !== './sarki.mpeg') {
+                        setAudioSource('./sarki.mpeg', 'sarki.mpeg deneniyor...');
+                        audio.play().then(() => syncMusicUI(true)).catch(() => {
+                            if (musicNote) {
+                                musicNote.textContent = 'Ses dosyası oynatılamadı; yükle butonundan seçebilir veya deponda tek bir sarki.mp3 bırakabilirsin.';
+                            }
+                        });
+                    } else if (musicNote) {
+                        musicNote.textContent = 'Ses dosyası oynatılamadı; yükle butonundan seçebilirsin.';
+                    }
                 });
             } else {
                 audio.pause();
